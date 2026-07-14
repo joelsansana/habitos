@@ -1,13 +1,20 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:habitos/l10n/app_localizations.dart';
+import 'package:habitos/services/liturgy_scheduler.dart';
 
 // Notification preferences provider
-final notificationPreferencesProvider = StateNotifierProvider<NotificationPreferencesNotifier, NotificationPreferences>((ref) {
+final notificationPreferencesProvider =
+    StateNotifierProvider<NotificationPreferencesNotifier,
+        NotificationPreferences>((ref) {
   return NotificationPreferencesNotifier();
 });
 
+/// Aggregated notification settings: legacy daily/habit/NFP + new
+/// liturgical block.
 class NotificationPreferences {
   final bool notificationsEnabled;
   final bool dailyReminderEnabled;
@@ -16,6 +23,10 @@ class NotificationPreferences {
   final bool habitRemindersEnabled;
   final bool nfpRemindersEnabled;
 
+  /// Liturgical block: stored as a separate JSON column under
+  /// `notification_liturgy_prefs`.
+  final LiturgyPrefs liturgy;
+
   const NotificationPreferences({
     this.notificationsEnabled = true,
     this.dailyReminderEnabled = true,
@@ -23,6 +34,7 @@ class NotificationPreferences {
     this.dailyReminderMinute = 0,
     this.habitRemindersEnabled = true,
     this.nfpRemindersEnabled = true,
+    this.liturgy = const LiturgyPrefs(),
   });
 
   NotificationPreferences copyWith({
@@ -32,6 +44,7 @@ class NotificationPreferences {
     int? dailyReminderMinute,
     bool? habitRemindersEnabled,
     bool? nfpRemindersEnabled,
+    LiturgyPrefs? liturgy,
   }) {
     return NotificationPreferences(
       notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
@@ -40,17 +53,30 @@ class NotificationPreferences {
       dailyReminderMinute: dailyReminderMinute ?? this.dailyReminderMinute,
       habitRemindersEnabled: habitRemindersEnabled ?? this.habitRemindersEnabled,
       nfpRemindersEnabled: nfpRemindersEnabled ?? this.nfpRemindersEnabled,
+      liturgy: liturgy ?? this.liturgy,
     );
   }
 
   Map<String, dynamic> toJson() => {
-    'notificationsEnabled': notificationsEnabled,
-    'dailyReminderEnabled': dailyReminderEnabled,
-    'dailyReminderHour': dailyReminderHour,
-    'dailyReminderMinute': dailyReminderMinute,
-    'habitRemindersEnabled': habitRemindersEnabled,
-    'nfpRemindersEnabled': nfpRemindersEnabled,
-  };
+        'notificationsEnabled': notificationsEnabled,
+        'dailyReminderEnabled': dailyReminderEnabled,
+        'dailyReminderHour': dailyReminderHour,
+        'dailyReminderMinute': dailyReminderMinute,
+        'habitRemindersEnabled': habitRemindersEnabled,
+        'nfpRemindersEnabled': nfpRemindersEnabled,
+      };
+
+  Map<String, dynamic> liturgyToJson() => {
+        'massTimeEnabled': liturgy.massTimeEnabled,
+        'massSchedules':
+            liturgy.massSchedules.map((m) => m.toJson()).toList(),
+        'santoDoDiaEnabled': liturgy.santoDoDiaEnabled,
+        'angelusEnabled': liturgy.angelusEnabled,
+        'officeHoursEnabled': liturgy.officeHoursEnabled,
+        'quietHoursStart': liturgy.quietHoursStart,
+        'quietHoursEnd': liturgy.quietHoursEnd,
+        'preRollMinutes': liturgy.preRollMinutes,
+      };
 
   factory NotificationPreferences.fromJson(Map<String, dynamic> json) {
     return NotificationPreferences(
@@ -62,53 +88,72 @@ class NotificationPreferences {
       nfpRemindersEnabled: json['nfpRemindersEnabled'] ?? true,
     );
   }
+
+  factory NotificationPreferences.liturgyFromJson(Map<String, dynamic> json) {
+    final massSchedulesRaw = (json['massSchedules'] as List?) ?? const [];
+    return NotificationPreferences(
+      liturgy: LiturgyPrefs(
+        massTimeEnabled: json['massTimeEnabled'] ?? true,
+        massSchedules: massSchedulesRaw
+            .map((e) => MassScheduleEntry.fromJson(
+                Map<String, dynamic>.from(e as Map)))
+            .toList(),
+        santoDoDiaEnabled: json['santoDoDiaEnabled'] ?? true,
+        angelusEnabled: json['angelusEnabled'] ?? true,
+        officeHoursEnabled: json['officeHoursEnabled'] ?? true,
+        quietHoursStart: json['quietHoursStart'] ?? 22 * 60,
+        quietHoursEnd: json['quietHoursEnd'] ?? 7 * 60,
+        preRollMinutes: json['preRollMinutes'] ?? 10,
+      ),
+    );
+  }
 }
 
-class NotificationPreferencesNotifier extends StateNotifier<NotificationPreferences> {
+class NotificationPreferencesNotifier
+    extends StateNotifier<NotificationPreferences> {
   NotificationPreferencesNotifier() : super(const NotificationPreferences()) {
     _loadPreferences();
   }
 
   Future<void> _loadPreferences() async {
     final prefs = await SharedPreferences.getInstance();
-    final data = prefs.getString('notification_preferences');
-    if (data != null) {
+
+    final legacy = prefs.getString('notification_preferences');
+    if (legacy != null) {
       try {
-        // Simple parsing without dart:convert import issues
-        final Map<String, dynamic> json = {};
-        final parts = data.split(',');
-        for (final part in parts) {
-          final kv = part.split(':');
-          if (kv.length == 2) {
-            final key = kv[0].trim();
-            final value = kv[1].trim();
-            if (value == 'true') {
-              json[key] = true;
-            } else if (value == 'false') {
-              json[key] = false;
-            } else {
-              json[key] = int.tryParse(value) ?? value;
-            }
-          }
-        }
-        state = NotificationPreferences.fromJson(json);
+        final json = jsonDecode(legacy) as Map<String, dynamic>;
+        state = state.copyWith(
+          notificationsEnabled: json['notificationsEnabled'] as bool? ?? true,
+          dailyReminderEnabled: json['dailyReminderEnabled'] as bool? ?? true,
+          dailyReminderHour: json['dailyReminderHour'] as int? ?? 8,
+          dailyReminderMinute: json['dailyReminderMinute'] as int? ?? 0,
+          habitRemindersEnabled: json['habitRemindersEnabled'] as bool? ?? true,
+          nfpRemindersEnabled: json['nfpRemindersEnabled'] as bool? ?? true,
+        );
       } catch (_) {
-        // Use defaults if parsing fails
+        // Fall back to defaults if the legacy entry is unparseable.
+      }
+    }
+
+    final litRaw = prefs.getString('notification_liturgy_prefs');
+    if (litRaw != null) {
+      try {
+        final json = jsonDecode(litRaw) as Map<String, dynamic>;
+        state = state.copyWith(
+          liturgy: NotificationPreferences.liturgyFromJson(json).liturgy,
+        );
+      } catch (_) {
+        // Defaults used.
       }
     }
   }
 
   Future<void> _savePreferences() async {
     final prefs = await SharedPreferences.getInstance();
-    final data = [
-      'notificationsEnabled:${state.notificationsEnabled}',
-      'dailyReminderEnabled:${state.dailyReminderEnabled}',
-      'dailyReminderHour:${state.dailyReminderHour}',
-      'dailyReminderMinute:${state.dailyReminderMinute}',
-      'habitRemindersEnabled:${state.habitRemindersEnabled}',
-      'nfpRemindersEnabled:${state.nfpRemindersEnabled}',
-    ].join(',');
-    await prefs.setString('notification_preferences', data);
+    await prefs.setString(
+        'notification_preferences', jsonEncode(state.toJson()));
+    await prefs.setString(
+        'notification_liturgy_prefs', jsonEncode(state.liturgyToJson()));
   }
 
   void setNotificationsEnabled(bool value) {
@@ -135,6 +180,43 @@ class NotificationPreferencesNotifier extends StateNotifier<NotificationPreferen
     state = state.copyWith(nfpRemindersEnabled: value);
     _savePreferences();
   }
+
+  // ─── Liturgical setters ───────────────────────────────────────────
+
+  void setMassTimeEnabled(bool v) {
+    state = state.copyWith(liturgy: state.liturgy.copyWith(massTimeEnabled: v));
+    _savePreferences();
+  }
+
+  void setSantoDoDiaEnabled(bool v) {
+    state = state.copyWith(
+        liturgy: state.liturgy.copyWith(santoDoDiaEnabled: v));
+    _savePreferences();
+  }
+
+  void setAngelusEnabled(bool v) {
+    state = state.copyWith(liturgy: state.liturgy.copyWith(angelusEnabled: v));
+    _savePreferences();
+  }
+
+  void setOfficeHoursEnabled(bool v) {
+    state = state.copyWith(
+        liturgy: state.liturgy.copyWith(officeHoursEnabled: v));
+    _savePreferences();
+  }
+
+  void setLiturgyMassSchedules(List<MassScheduleEntry> entries) {
+    state = state.copyWith(
+        liturgy: state.liturgy.copyWith(massSchedules: entries));
+    _savePreferences();
+  }
+
+  void setLiturgyQuietHours({required int startMinutes, required int endMinutes}) {
+    state = state.copyWith(
+        liturgy: state.liturgy.copyWith(
+            quietHoursStart: startMinutes, quietHoursEnd: endMinutes));
+    _savePreferences();
+  }
 }
 
 class NotificationsScreen extends ConsumerWidget {
@@ -158,7 +240,9 @@ class NotificationsScreen extends ConsumerWidget {
             subtitle: Text(l10n.notificationsEnabledDesc),
             value: prefs.notificationsEnabled,
             onChanged: (value) {
-              ref.read(notificationPreferencesProvider.notifier).setNotificationsEnabled(value);
+              ref
+                  .read(notificationPreferencesProvider.notifier)
+                  .setNotificationsEnabled(value);
             },
           ),
           const Divider(),
@@ -169,8 +253,8 @@ class NotificationsScreen extends ConsumerWidget {
             child: Text(
               l10n.notificationsDailyReminder,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: Theme.of(context).colorScheme.primary,
-              ),
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
             ),
           ),
           SwitchListTile(
@@ -179,13 +263,16 @@ class NotificationsScreen extends ConsumerWidget {
             value: prefs.dailyReminderEnabled,
             onChanged: prefs.notificationsEnabled
                 ? (value) {
-                    ref.read(notificationPreferencesProvider.notifier).setDailyReminderEnabled(value);
+                    ref
+                        .read(notificationPreferencesProvider.notifier)
+                        .setDailyReminderEnabled(value);
                   }
                 : null,
           ),
           ListTile(
             title: Text(l10n.notificationsDailyReminderTime),
-            subtitle: Text(_formatTime(context, prefs.dailyReminderHour, prefs.dailyReminderMinute)),
+            subtitle: Text(_formatTime(
+                context, prefs.dailyReminderHour, prefs.dailyReminderMinute)),
             trailing: const Icon(Icons.chevron_right),
             enabled: prefs.notificationsEnabled && prefs.dailyReminderEnabled,
             onTap: prefs.notificationsEnabled && prefs.dailyReminderEnabled
@@ -194,14 +281,14 @@ class NotificationsScreen extends ConsumerWidget {
           ),
           const Divider(),
 
-          // Notification types section
+          // Notification types section (legacy)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: Text(
               l10n.notificationsTypes,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: Theme.of(context).colorScheme.primary,
-              ),
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
             ),
           ),
           SwitchListTile(
@@ -210,7 +297,9 @@ class NotificationsScreen extends ConsumerWidget {
             value: prefs.habitRemindersEnabled,
             onChanged: prefs.notificationsEnabled
                 ? (value) {
-                    ref.read(notificationPreferencesProvider.notifier).setHabitRemindersEnabled(value);
+                    ref
+                        .read(notificationPreferencesProvider.notifier)
+                        .setHabitRemindersEnabled(value);
                   }
                 : null,
           ),
@@ -220,20 +309,103 @@ class NotificationsScreen extends ConsumerWidget {
             value: prefs.nfpRemindersEnabled,
             onChanged: prefs.notificationsEnabled
                 ? (value) {
-                    ref.read(notificationPreferencesProvider.notifier).setNfpRemindersEnabled(value);
+                    ref
+                        .read(notificationPreferencesProvider.notifier)
+                        .setNfpRemindersEnabled(value);
                   }
                 : null,
           ),
-          const SizedBox(height: 32),
 
-          // Info note
+          // ─── Liturgical notifications (PR4) ──────────────────────
+          const Divider(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            child: Text(
+              'Notificações litúrgicas',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+            ),
+          ),
+          SwitchListTile(
+            title: const Text('Hora da Missa'),
+            subtitle: const Text('Receber lembrete antes da Missa do dia'),
+            value: prefs.liturgy.massTimeEnabled,
+            onChanged: prefs.notificationsEnabled
+                ? (v) => ref
+                    .read(notificationPreferencesProvider.notifier)
+                    .setMassTimeEnabled(v)
+                : null,
+          ),
+          ListTile(
+            title: const Text('Horário da Missa'),
+            subtitle: Text(
+              prefs.liturgy.massSchedules.isEmpty
+                  ? 'Sem horários configurados'
+                  : prefs.liturgy.massSchedules
+                      .map((m) =>
+                          '${weekdayShortPt(m.weekday)} ${m.hour.toString().padLeft(2, '0')}:${m.minute.toString().padLeft(2, '0')}')
+                      .join(', '),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            enabled:
+                prefs.notificationsEnabled && prefs.liturgy.massTimeEnabled,
+            onTap: prefs.notificationsEnabled && prefs.liturgy.massTimeEnabled
+                ? () => _editMassSchedule(context, ref, prefs)
+                : null,
+          ),
+          SwitchListTile(
+            title: const Text('Santo do Dia'),
+            subtitle: const Text('Lembrete do santo celebrado no dia'),
+            value: prefs.liturgy.santoDoDiaEnabled,
+            onChanged: prefs.notificationsEnabled
+                ? (v) => ref
+                    .read(notificationPreferencesProvider.notifier)
+                    .setSantoDoDiaEnabled(v)
+                : null,
+          ),
+          SwitchListTile(
+            title: const Text('Angelus (6h, 12h, 18h)'),
+            subtitle: const Text('Três toques ao dia para a oração do Anjo'),
+            value: prefs.liturgy.angelusEnabled,
+            onChanged: prefs.notificationsEnabled
+                ? (v) => ref
+                    .read(notificationPreferencesProvider.notifier)
+                    .setAngelusEnabled(v)
+                : null,
+          ),
+          SwitchListTile(
+            title: const Text('Horas litúrgicas (Ofício)'),
+            subtitle: const Text('Lauds, Tertia, Sexta, Nona, Vésperas'),
+            value: prefs.liturgy.officeHoursEnabled,
+            onChanged: prefs.notificationsEnabled
+                ? (v) => ref
+                    .read(notificationPreferencesProvider.notifier)
+                    .setOfficeHoursEnabled(v)
+                : null,
+          ),
+          ListTile(
+            title: const Text('Horário de silêncio'),
+            subtitle: Text(
+              prefs.liturgy.quietHoursStart == prefs.liturgy.quietHoursEnd
+                  ? 'Desativado (sem horário de silêncio)'
+                  : 'Silêncio entre ${formatMinutesOfDayPT(prefs.liturgy.quietHoursStart)} e ${formatMinutesOfDayPT(prefs.liturgy.quietHoursEnd)}',
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            enabled: prefs.notificationsEnabled,
+            onTap: prefs.notificationsEnabled
+                ? () => _showQuietHoursPicker(context, ref, prefs)
+                : null,
+          ),
+
+          const SizedBox(height: 32),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
               l10n.notificationsInfoNote,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey,
-              ),
+                    color: Colors.grey,
+                  ),
               textAlign: TextAlign.center,
             ),
           ),
@@ -243,10 +415,6 @@ class NotificationsScreen extends ConsumerWidget {
   }
 
   String _formatTime(BuildContext context, int hour, int minute) {
-    final now = DateTime.now();
-    final dt = DateTime(now.year, now.month, now.day, hour, minute);
-    final hourFormat = MediaQuery.of(context).alwaysUse24HourFormat ? 'HH:mm' : 'h:mm a';
-    // Using intl would be cleaner but keeping it simple
     if (MediaQuery.of(context).alwaysUse24HourFormat) {
       return '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
     }
@@ -268,10 +436,241 @@ class NotificationsScreen extends ConsumerWidget {
       ),
     );
     if (picked != null) {
-      ref.read(notificationPreferencesProvider.notifier).setDailyReminderTime(
-        picked.hour,
-        picked.minute,
-      );
+      ref
+          .read(notificationPreferencesProvider.notifier)
+          .setDailyReminderTime(picked.hour, picked.minute);
     }
   }
+
+  Future<void> _showQuietHoursPicker(
+    BuildContext context,
+    WidgetRef ref,
+    NotificationPreferences prefs,
+  ) async {
+    final start = TimeOfDay(
+      hour: prefs.liturgy.quietHoursStart ~/ 60,
+      minute: prefs.liturgy.quietHoursStart % 60,
+    );
+    final end = TimeOfDay(
+      hour: prefs.liturgy.quietHoursEnd ~/ 60,
+      minute: prefs.liturgy.quietHoursEnd % 60,
+    );
+
+    final pickedStart = await showTimePicker(
+      context: context,
+      initialTime: start,
+      helpText: 'Início do silêncio',
+    );
+    if (pickedStart == null || !context.mounted) return;
+    final pickedEnd = await showTimePicker(
+      context: context,
+      initialTime: end,
+      helpText: 'Fim do silêncio',
+    );
+    if (pickedEnd == null) return;
+    ref
+        .read(notificationPreferencesProvider.notifier)
+        .setLiturgyQuietHours(
+          startMinutes: pickedStart.hour * 60 + pickedStart.minute,
+          endMinutes: pickedEnd.hour * 60 + pickedEnd.minute,
+        );
+  }
+
+  Future<void> _editMassSchedule(
+    BuildContext context,
+    WidgetRef ref,
+    NotificationPreferences prefs,
+  ) async {
+    final updated = await Navigator.of(context).push<List<MassScheduleEntry>>(
+      MaterialPageRoute(
+        builder: (_) => MassScheduleEditor(
+          initial: prefs.liturgy.massSchedules,
+        ),
+      ),
+    );
+    if (updated != null) {
+      ref
+          .read(notificationPreferencesProvider.notifier)
+          .setLiturgyMassSchedules(updated);
+    }
+  }
+}
+
+/// Modal screen that lets the user add / edit / remove Mass schedule
+/// entries. Each entry pairs a weekday with a single time-of-day and a
+/// human label (e.g. "Missa da manhã", "Vigília do Sábado").
+class MassScheduleEditor extends StatefulWidget {
+  final List<MassScheduleEntry> initial;
+  const MassScheduleEditor({super.key, required this.initial});
+
+  @override
+  State<MassScheduleEditor> createState() => _MassScheduleEditorState();
+}
+
+class _MassScheduleEditorState extends State<MassScheduleEditor> {
+  late List<MassScheduleEntry> _entries;
+
+  @override
+  void initState() {
+    super.initState();
+    _entries = List.of(widget.initial);
+  }
+
+  void _add() {
+    setState(() {
+      _entries.add(const MassScheduleEntry(
+          weekday: 1, hour: 8, minute: 0, label: 'Missa'));
+    });
+  }
+
+  void _removeAt(int index) {
+    setState(() {
+      _entries.removeAt(index);
+    });
+  }
+
+  Future<void> _editAt(int index) async {
+    final updated = await _editEntryDialog(context, _entries[index]);
+    if (updated != null) {
+      setState(() {
+        _entries[index] = updated;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Horário da Missa'),
+        actions: [
+          IconButton(
+            tooltip: 'Concluído',
+            icon: const Icon(Icons.check),
+            onPressed: () => Navigator.of(context).pop(_entries),
+          ),
+        ],
+      ),
+      body: ListView(
+        children: [
+          if (_entries.isEmpty)
+            const Padding(
+              padding: EdgeInsets.fromLTRB(16, 32, 16, 32),
+              child: Text(
+                'Nenhum horário de Missa configurado. Toque em "Adicionar" para começar.\n\n'
+                'Dica: peça à sua paróquia os horários habituais (incluindo a Vigília do Sábado e '
+                'as missas de domingo).',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.grey),
+              ),
+            ),
+          for (var i = 0; i < _entries.length; i++)
+            ListTile(
+              leading: CircleAvatar(
+                child: Text(weekdayShortPt(_entries[i].weekday)),
+              ),
+              title: Text(_entries[i].label),
+              subtitle: Text(
+                  '${_entries[i].hour.toString().padLeft(2, '0')}:${_entries[i].minute.toString().padLeft(2, '0')}'),
+              trailing: IconButton(
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => _removeAt(i),
+              ),
+              onTap: () => _editAt(i),
+            ),
+          const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: FilledButton.icon(
+              icon: const Icon(Icons.add),
+              label: const Text('Adicionar horário'),
+              onPressed: _add,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Returns the edited entry, or null if the user cancelled.
+Future<MassScheduleEntry?> _editEntryDialog(
+  BuildContext context,
+  MassScheduleEntry init,
+) async {
+  var weekday = init.weekday;
+  var time = TimeOfDay(hour: init.hour, minute: init.minute);
+  var labelCtrl = TextEditingController(text: init.label);
+
+  return showDialog<MassScheduleEntry>(
+    context: context,
+    builder: (ctx) {
+      return StatefulBuilder(builder: (ctx, setState) {
+        Future<void> pickTime() async {
+          final picked =
+              await showTimePicker(context: ctx, initialTime: time);
+          if (picked != null) setState(() => time = picked);
+        }
+
+        return AlertDialog(
+          title: const Text('Editar horário de Missa'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                DropdownButtonFormField<int>(
+                  initialValue: weekday,
+                  decoration: const InputDecoration(labelText: 'Dia da semana'),
+                  items: [1, 2, 3, 4, 5, 6, 7]
+                      .map((d) => DropdownMenuItem(
+                            value: d,
+                            child: Text(weekdayShortPt(d)),
+                          ))
+                      .toList(),
+                  onChanged: (v) => setState(() => weekday = v ?? weekday),
+                ),
+                const SizedBox(height: 12),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Hora'),
+                  subtitle: Text(
+                      '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}'),
+                  trailing: const Icon(Icons.access_time),
+                  onTap: pickTime,
+                ),
+                TextField(
+                  controller: labelCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Etiqueta',
+                    helperText:
+                        'Ex: "Missa da manhã", "Vigília do Sábado", "Missa dominical"',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () {
+                final entry = MassScheduleEntry(
+                  weekday: weekday,
+                  hour: time.hour,
+                  minute: time.minute,
+                  label: labelCtrl.text.trim().isEmpty
+                      ? 'Missa'
+                      : labelCtrl.text.trim(),
+                );
+                Navigator.of(ctx).pop(entry);
+              },
+              child: const Text('Guardar'),
+            ),
+          ],
+        );
+      });
+    },
+  );
 }

@@ -3,6 +3,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz_data;
 
+import 'liturgy_scheduler.dart';
+
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
@@ -251,4 +253,143 @@ class NotificationService {
   Future<void> cancelAll() async {
     await _notifications.cancelAll();
   }
+
+  // ─── Liturgical notifications (PR4) ─────────────────────────────────
+  //
+  // We schedule a daily batch of pre + at notifications for Mass time,
+  // Santo do Dia, Angelus, and Office hours based on a [LiturgyPrefs]
+  // object. The schedule is rebuilt from scratch on each call: we cancel
+  // the IDs in the lit_ range (100..1499) first, then schedule a fresh
+  // batch for [day] (today, default).
+  //
+  // The optional [santoName] is the resolved Santo do Dia for [day]. If
+  // null, a generic body is used.
+
+  /// First ID in the liturgical block.
+  static const int _litBlockStart = 100;
+
+  /// Last ID in the liturgical block.
+  static const int _litBlockEnd = 1499;
+
+  /// Schedule the full liturgy batch for one day under [prefs].
+  ///
+  /// Cancels any previously-scheduled liturgy notifications in the
+  /// [_litBlockStart, _litBlockEnd] range before scheduling the new
+  /// batch. Safe to call multiple times — idempotent.
+  Future<void> scheduleLiturgyForDay({
+    required DateTime day,
+    required LiturgyPrefs prefs,
+    String? santoName,
+  }) async {
+    // Cancel existing liturgical block.
+    for (var id = _litBlockStart; id <= _litBlockEnd; id++) {
+      await _notifications.cancel(id);
+    }
+
+    if (!prefs.quietHoursEnabled) {
+      // No-op if quiet hours disabled flag is on; logic stays inside.
+    }
+
+    final slots = liturgySlotsForDate(
+      date: day,
+      prefs: prefs,
+      todaySantoName: santoName,
+    );
+
+    const androidDetails = AndroidNotificationDetails(
+      'habitos_liturgy',
+      'Notificações Litúrgicas',
+      channelDescription:
+          'Lembretes para a Missa, Santo do Dia, Angelus e Ofício Divino',
+      importance: Importance.high,
+      priority: Priority.high,
+      showWhen: true,
+      enableVibration: true,
+      playSound: true,
+    );
+    const iosDetails = DarwinNotificationDetails(
+      presentAlert: true,
+      presentBadge: true,
+      presentSound: true,
+    );
+    const details = NotificationDetails(
+      android: androidDetails,
+      iOS: iosDetails,
+      macOS: iosDetails,
+    );
+
+    final kindCounters = <String, int>{};
+
+    for (final s in slots) {
+      final idx = kindCounters[s.kind] = (kindCounters[s.kind] ?? 0) + 1;
+      final id = _litIdFor(s.kind, idx, s.isPre);
+      final scheduledTime = _nextInstanceOfTime(s.hour, s.minute);
+
+      await _notifications.zonedSchedule(
+        id,
+        s.title,
+        s.body,
+        scheduledTime,
+        details,
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
+        payload: 'liturgy_${s.kind}_${s.isPre ? "pre" : "at"}',
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+      );
+    }
+
+    debugPrint('Liturgy batch scheduled: ${slots.length} slot(s) for ${day.toIso8601String().substring(0, 10)}');
+  }
+
+  /// Cancel every scheduled liturgical notification without scheduling
+  /// anything new.
+  Future<void> cancelAllLiturgy() async {
+    for (var id = _litBlockStart; id <= _litBlockEnd; id++) {
+      await _notifications.cancel(id);
+    }
+  }
+
+  /// Request POST_NOTIFICATIONS permission (Android 13+).
+  ///
+  /// Returns true when the user granted permission (or it was already
+  /// granted), false when denied. On iOS / macOS this falls through to
+  /// the existing iOS permission flow.
+  Future<bool> requestRuntimePermission() async {
+    final android = _notifications
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+    if (android != null) {
+      final granted = await android.requestNotificationsPermission();
+      return granted ?? true; // null treated as granted (older Android).
+    }
+    return true;
+  }
+}
+
+/// Map a (kind, slot-index, isPre) tuple to a stable notification ID.
+///
+///
+/// Layout:
+///   100–109  mass at (slots 0–9)
+///   200–209  santo at (slots 0–9)
+///   300–309  angelus at (slots 0–9)
+///   400–409  office at (slots 0–9)
+///   600–609  mass pre
+///   700–709  santo pre
+///   800–809  angelus pre
+///   900–909  office pre
+int _litIdFor(String kind, int slotIndex, bool isPre) {
+  final kindBase = switch (kind) {
+    'mass' => 100,
+    'santo' => 200,
+    'angelus' => 300,
+    'office' => 400,
+    _ => throw ArgumentError('Unknown liturgy kind: $kind'),
+  };
+  // 5 slots per kind is enough for every current case.
+  if (slotIndex < 1 || slotIndex > 9) {
+    throw ArgumentError('Liturgy slot index out of range: $slotIndex');
+  }
+  return isPre ? kindBase + 500 + slotIndex : kindBase + slotIndex;
 }
