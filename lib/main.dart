@@ -15,7 +15,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
 
 import 'services/notification_service.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 
 // Auth state provider - anonymous access, no login required
 final authStateProvider = StateProvider<bool>((ref) => false);
@@ -36,9 +35,6 @@ void main() async {
   // Initialize notifications
   final notificationService = NotificationService();
   await notificationService.initialize();
-  
-  // Set up FCM background handler
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   runApp(
     ProviderScope(
