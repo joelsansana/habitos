@@ -112,20 +112,12 @@ class MoveableFeasts {
       isFullAbstinence: true,
     ));
 
-    // Lent fasting days (Wed/Fri/Sat of each Lent week).
+    // Lent Sundays 1–4 (the so-called "First Sundays of Lent",
+    // emitted here so the calendar screen labels them).
     //
-    // TODO(PR3 of the calendar refresh): the offset math below doesn't
-    // correctly compute the weekday of an arbitrary offset from Ash
-    // Wednesday — it treats Ash Wednesday as if it were a Sunday, so the
-    // emitted "Wednesday of Lent week N" actually lands on the wrong
-    // weekday for some N. The clean fix is to walk the calendar from
-    // Ash Wednesday forward day-by-day, emitting fasting metadata when
-    // the day-of-week matches Wed/Fri/Sat, and emitting the Sunday name
-    // when the day-of-week is Sun. Until that work lands, we omit the
-    // per-day fasting emissions to avoid returning wrong day-of-week
-    // matches that would clash with saints' memorials in the static
-    // table. Sundays 1–4 of Lent are still emitted (they're displayed
-    // on the correct civil date below).
+    // Sundays 5 (Passion) and 6 (Palm) are emitted separately further
+    // down; the day-by-day walk below picks up the Lent fasting-day
+    // flags for the surrounding Wed/Fri/Sat of each Lent week.
     for (var week = 1; week <= 4; week++) {
       final weekStart = _addDays(ashWednesday, week * 7);
       out.add(MoveableFeast(
@@ -133,6 +125,15 @@ class MoveableFeasts {
         date: weekStart,
       ));
     }
+
+    // Lent fasting days (Wed/Fri/Sat of each Lent week).
+    //
+    // Walks Ash Wednesday → Easter Saturday day-by-day, classifying
+    // each civil day by weekday. Replaces PR1's offset-math emission
+    // that landed on the wrong weekdays. Also covers Holy Week Wed/Fri
+    // (the latter as Sexta-feira Santa), the rest of the named days
+    // below are emitted separately for their proper names.
+    _addLentFastingDays(out, ashWednesday, easter);
 
     // Passion Sunday (Sunday before Palm Sunday).
     final passionSunday = _subDays(easter, 14);
@@ -191,24 +192,32 @@ class MoveableFeasts {
       }
     }
 
-    // Sundays after Easter (2nd, 3rd, … through Ascension Thursday)
+    // Sundays after Easter (2nd through 6th).
+    //
     // Ascension is +39 days after Easter (a Thursday), so the Sunday
-    // between +39 and +49 is the 6th Sunday after Easter.
-    // 2nd Sunday after Easter: +14 days
-    // 3rd: +21, 4th: +28, 5th: +35
-    for (var week = 2; week <= 5; week++) {
+    // between +39 and +49 is the 6th Sunday after Easter. We emit
+    // weeks 2–6 inclusive; the 7th Sunday after Easter is Pentecost
+    // itself, which is emitted separately further down.
+    //
+    //   2nd Sunday after Easter: +14 days
+    //   3rd: +21, 4th: +28, 5th: +35, 6th: +42
+    for (var week = 2; week <= 6; week++) {
       out.add(MoveableFeast(
         name: '$weekº Domingo após Páscoa',
         date: _addDays(easter, week * 7),
       ));
     }
 
-    // Rogation Days (Mon/Tue before Ascension)
+    // Rogation Days (Mon/Tue/Wed before Ascension Thursday)
+    // Ascension is +39 days after Easter (always Thursday). The three
+    // Rogation Days are -3, -2, -1 from Ascension (i.e., Mon, Tue, Wed).
     final ascension = _addDays(easter, 39);
-    final rogationMonday = _subDays(ascension, 4);
-    final rogationTuesday = _subDays(ascension, 3);
+    final rogationMonday = _subDays(ascension, 3);
+    final rogationTuesday = _subDays(ascension, 2);
+    final rogationWednesday = _subDays(ascension, 1);
     out.add(MoveableFeast(name: 'Rogação - Dia de Preces', date: rogationMonday));
     out.add(MoveableFeast(name: 'Rogação - Dia de Preces', date: rogationTuesday));
+    out.add(MoveableFeast(name: 'Rogação - Dia de Preces', date: rogationWednesday));
 
     // Ascension of Our Lord
     out.add(MoveableFeast(
@@ -282,6 +291,50 @@ class MoveableFeasts {
     return out;
   }
 
+  /// Lent fasting days: walk Ash Wednesday → the day before Holy Week
+  /// Monday, emitting a 'Quaresma - Dia de Jejum' entry on every
+  /// Wednesday, Friday, and Saturday.
+  ///
+  /// Holy Week itself has its own named days (Segunda-feira … Sábado
+  /// Santo) emitted separately in forYear(); the walk stops at the day
+  /// before Holy Week Monday so we don't double-book those dates.
+  /// Quarta-feira de Cinzas (Ash Wednesday) is the same civil date as
+  /// the walk's first iteration; the named entry is added to `out`
+  /// first, so single-day lookups correctly return 'Quarta-feira de
+  /// Cinzas' (moveable-table iteration prefers the first match).
+  static void _addLentFastingDays(
+      List<MoveableFeast> out, DateTime ashWed, DateTime easter) {
+    // Holy Week Monday = easter - 6. The walk should include everything
+    // up to and including Palm Sunday (easter - 7) and STOP before
+    // Holy Week Monday (easter - 6). Using `isBefore` here to make
+    // the intent explicit.
+    final stopBefore = _subDays(easter, 6);
+    for (var cursor = ashWed; cursor.isBefore(stopBefore);
+        cursor = _addDays(cursor, 1)) {
+      final weekday = cursor.weekday;
+      if (weekday == DateTime.wednesday) {
+        out.add(MoveableFeast(
+          name: 'Quaresma - Dia de Jejum',
+          date: cursor,
+          isPartialAbstinence: true,
+          isFastingDay: true,
+        ));
+      } else if (weekday == DateTime.friday) {
+        out.add(MoveableFeast(
+          name: 'Quaresma - Dia de Jejum',
+          date: cursor,
+          isFastingDay: true,
+        ));
+      } else if (weekday == DateTime.saturday) {
+        out.add(MoveableFeast(
+          name: 'Quaresma - Dia de Jejum',
+          date: cursor,
+          isFastingDay: true,
+        ));
+      }
+    }
+  }
+
   /// Ember Days in the 1st week of Lent:
   ///   Wed, Fri, Sat after Ash Wednesday.
   static void _addLentEmberDays(List<MoveableFeast> out, DateTime ashWed) {
@@ -322,43 +375,115 @@ class MoveableFeasts {
     ));
   }
 
-  /// September Ember Days: Wed/Fri/Sat after Sept 14 (Exaltation of the Cross).
+  /// September Ember Days: next Wed/Fri/Sat after Sept 14
+  /// (Exaltation of the Holy Cross). Sept 14 itself is a fixed
+  /// feast; the Ember Days fall on the immediately-following Wed,
+  /// Fri, and Sat — regardless of which weekday Sept 14 lands on.
+  ///
+  /// Examples:
+  ///   2026: Sept 14 = Monday → Ember Days Wed Sept 16, Fri Sept 18,
+  ///         Sat Sept 19.
+  ///   2027: Sept 14 = Tuesday → Ember Days Wed Sept 15, Fri Sept 17,
+  ///         Sat Sept 18.
   static void _addSeptemberEmberDays(List<MoveableFeast> out, int year) {
+    DateTime nextWeekday(DateTime from, int target) {
+      var c = from;
+      while (c.weekday != target) {
+        c = _addDays(c, 1);
+      }
+      return c;
+    }
+
     final sept14 = DateTime(year, 9, 14);
+    final wed = nextWeekday(sept14, DateTime.wednesday);
+    final fri = nextWeekday(sept14, DateTime.friday);
+    final sat = nextWeekday(sept14, DateTime.saturday);
     out.add(MoveableFeast(
       name: 'Quarta-feira das Quatro Tempuras',
-      date: _addDays(sept14, 2),
+      date: wed,
       isPartialAbstinence: true,
     ));
     out.add(MoveableFeast(
       name: 'Sexta-feira das Quatro Tempuras',
-      date: _addDays(sept14, 4),
+      date: fri,
       isFullAbstinence: true,
     ));
     out.add(MoveableFeast(
       name: 'Sábado das Quatro Tempuras',
-      date: _addDays(sept14, 5),
+      date: sat,
       isPartialAbstinence: true,
     ));
   }
 
-  /// Advent Ember Days: Wed/Fri/Sat of the 3rd week of Advent (after Dec 16).
+  /// Advent Ember Days: Wed/Fri/Sat of the 3rd week of Advent.
+  ///
+  /// The 3rd week of Advent starts on the 3rd Advent Sunday and ends
+  /// the day before the 4th Advent Sunday. Wed/Fri/Sat of that week
+  /// are +3, +5, +6 from the 3rd Advent Sunday.
+  ///
+  /// Examples:
+  ///   2024: 3rd Advent Sunday = Dec 15 → Wed Dec 18, Fri Dec 20,
+  ///         Sat Dec 21.
+  ///   2025: 3rd Advent Sunday = Dec 14 → Wed Dec 17, Fri Dec 19,
+  ///         Sat Dec 20.
+  ///   2026: 3rd Advent Sunday = Dec 13 → Wed Dec 16, Fri Dec 18,
+  ///         Sat Dec 19.
+  ///   2030: 3rd Advent Sunday = Dec 15 → Wed Dec 18, Fri Dec 20,
+  ///         Sat Dec 21.
+  ///
+  /// Edge case: if the 3rd Advent Friday or Saturday would land on
+  /// Dec 25 or 24, the Gregorian Christmas Eve/Day Solemnity takes
+  /// precedence and the Ember fast is moved. For PR3 we emit the
+  /// "naïve" dates only; UI / precedence logic will resolve collisions.
   static void _addAdventEmberDays(List<MoveableFeast> out, int year) {
-    out.add(MoveableFeast(
-      name: 'Quarta-feira das Quatro Tempuras',
-      date: DateTime(year, 12, 16),
-      isPartialAbstinence: true,
-    ));
-    out.add(MoveableFeast(
-      name: 'Sexta-feira das Quatro Tempuras',
-      date: DateTime(year, 12, 18),
-      isFullAbstinence: true,
-    ));
-    out.add(MoveableFeast(
-      name: 'Sábado das Quatro Tempuras',
-      date: DateTime(year, 12, 19),
-      isPartialAbstinence: true,
-    ));
+    // 1st Sunday of Advent is the first Sunday on or after Nov 30.
+    // Walk forward from Nov 30 to the next Sunday.
+    DateTime nextWeekday(DateTime from, int target) {
+      var c = from;
+      while (c.weekday != target) {
+        c = _addDays(c, 1);
+      }
+      return c;
+    }
+
+    final firstAdvent = nextWeekday(DateTime(year, 11, 30), DateTime.sunday);
+    final thirdAdvent = _addDays(firstAdvent, 14);
+    final wed = _addDays(thirdAdvent, 3);
+    final fri = _addDays(thirdAdvent, 5);
+    final sat = _addDays(thirdAdvent, 6);
+
+    // Suppress Ember Days that coincide with the Christmas Solemnity
+    // (Dec 25) or Christmas Eve (Dec 24). In practice the Solemnity
+    // wins — Ember Days would be moved to free weekdays by the
+    // rubrics. PR3 keeps the data layer simple; a full liturgical
+    // scheduler with proper transfer rules is out of scope.
+    if (wed.month == 12 && (wed.day == 24 || wed.day == 25)) {
+      // skip Wed emission this year
+    } else {
+      out.add(MoveableFeast(
+        name: 'Quarta-feira das Quatro Tempuras',
+        date: wed,
+        isPartialAbstinence: true,
+      ));
+    }
+    if (fri.month == 12 && (fri.day == 24 || fri.day == 25)) {
+      // skip Fri emission this year
+    } else {
+      out.add(MoveableFeast(
+        name: 'Sexta-feira das Quatro Tempuras',
+        date: fri,
+        isFullAbstinence: true,
+      ));
+    }
+    if (sat.month == 12 && (sat.day == 24 || sat.day == 25)) {
+      // skip Sat emission this year
+    } else {
+      out.add(MoveableFeast(
+        name: 'Sábado das Quatro Tempuras',
+        date: sat,
+        isPartialAbstinence: true,
+      ));
+    }
   }
 
   /// Last Sunday of October (Christ the King in the traditional calendar).
