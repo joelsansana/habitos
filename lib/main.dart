@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'services/firebase_service.dart';
 import 'features/habits/presentation/home_screen.dart';
@@ -13,11 +15,12 @@ import 'features/lectio_divina/presentation/lectio_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'features/habits/presentation/habit_providers.dart';
+import 'features/profile/presentation/notifications_screen.dart';
+import 'services/liturgy_scheduler.dart';
+import 'services/notification_service.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
-
-import 'services/notification_service.dart';
 
 // Auth state provider - anonymous access, no login required
 final authStateProvider = StateProvider<bool>((ref) => false);
@@ -39,6 +42,31 @@ void main() async {
   final notificationService = NotificationService();
   await notificationService.initialize();
 
+  // Schedule today's liturgy batch on startup using the loaded prefs.
+  // The notificationPreferencesProvider isn't available outside
+  // ProviderScope, so we read SharedPreferences directly for the
+  // initial schedule; subsequent changes are picked up by the
+  // ref.listen in CatholicHabitsApp.
+  try {
+    final litJson = prefs.getString('notification_liturgy_prefs');
+    final liturgy = litJson != null
+        ? NotificationPreferences.liturgyFromJson(
+            jsonDecode(litJson) as Map<String, dynamic>)
+            .liturgy
+        : const LiturgyPrefs();
+    await notificationService.scheduleLiturgyForDay(
+      day: DateTime.now(),
+      prefs: liturgy,
+    );
+  } catch (_) {
+    // Best-effort: schedule with defaults if the persisted JSON is
+    // malformed on first run after upgrade.
+    await notificationService.scheduleLiturgyForDay(
+      day: DateTime.now(),
+      prefs: const LiturgyPrefs(),
+    );
+  }
+
   runApp(
     ProviderScope(
       overrides: [
@@ -55,6 +83,21 @@ class CatholicHabitsApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authStateProvider);
+
+    // Whenever notification preferences change, rebuild today's liturgy
+    // schedule. Idempotent — NotificationService cancels the previous
+    // batch first.
+    ref.listen<NotificationPreferences>(
+      notificationPreferencesProvider,
+      (prev, next) {
+        if (!next.notificationsEnabled) return;
+        // No need to await — the OS schedules asynchronously.
+        NotificationService().scheduleLiturgyForDay(
+          day: DateTime.now(),
+          prefs: next.liturgy,
+        );
+      },
+    );
 
     return MaterialApp(
       title: 'Hábitos',
