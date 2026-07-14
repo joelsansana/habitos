@@ -1,8 +1,5 @@
-import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz_data;
 
@@ -70,110 +67,6 @@ class NotificationService {
       debugPrint('Notification tapped with payload: $payload');
       // Navigation would be handled here based on payload
     }
-  }
-
-  /// Request FCM and notification permissions
-  Future<bool> requestPermissions() async {
-    // Request FCM permissions
-    final settings = await FirebaseMessaging.instance.requestPermission(
-      alert: true,
-      announcement: false,
-      badge: true,
-      carPlay: false,
-      criticalAlert: false,
-      provisional: false,
-      sound: true,
-    );
-
-    if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-      debugPrint('User granted notification permission');
-      return true;
-    } else if (settings.authorizationStatus == AuthorizationStatus.provisional) {
-      debugPrint('User granted provisional notification permission');
-      return true;
-    } else {
-      debugPrint('User declined notification permission');
-      return false;
-    }
-  }
-
-  /// Get FCM token
-  Future<String?> getFCMToken() async {
-    return await FirebaseMessaging.instance.getToken();
-  }
-
-  /// Save FCM token to Firestore for targeted messaging
-  Future<void> saveTokenToFirestore(String uid) async {
-    final token = await getFCMToken();
-    if (token != null) {
-      // Token would be saved to user document in Firestore
-      debugPrint('FCM Token saved for user $uid: $token');
-    }
-  }
-
-  /// Configure FCM message handlers
-  Future<void> configureFCM({
-    required Function(Map<String, dynamic> data) onMessageReceived,
-    required Function(Map<String, dynamic> data) onMessageOpened,
-  }) async {
-    // Handle foreground messages
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      _showLocalNotification(
-        title: message.notification?.title ?? 'Hábitos',
-        body: message.notification?.body ?? '',
-        payload: message.data.toString(),
-      );
-      onMessageReceived(message.data);
-    });
-
-    // Handle when app is opened from notification
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      onMessageOpened(message.data);
-    });
-
-    // Check if app was opened from terminated state via notification
-    final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
-    if (initialMessage != null) {
-      onMessageOpened(initialMessage.data);
-    }
-  }
-
-  /// Show a local notification
-  Future<void> _showLocalNotification({
-    required String title,
-    required String body,
-    String? payload,
-  }) async {
-    const androidDetails = AndroidNotificationDetails(
-      'habitos_channel',
-      'Hábitos Notifications',
-      channelDescription: 'Notification channel for Hábitos Catholic habits app',
-      importance: Importance.high,
-      priority: Priority.high,
-      showWhen: true,
-      enableVibration: true,
-      playSound: true,
-    );
-
-    const iosDetails = DarwinNotificationDetails(
-      presentAlert: true,
-      presentBadge: true,
-      presentSound: true,
-    );
-
-    const details = NotificationDetails(
-      android: androidDetails,
-      iOS: iosDetails,
-      macOS: iosDetails,
-    );
-
-    await _notifications.show(
-      Random().nextInt(10000),
-      title,
-      body,
-      details,
-      payload: payload,
-    );
   }
 
   /// Schedule a daily reminder notification
@@ -358,11 +251,4 @@ class NotificationService {
   Future<void> cancelAll() async {
     await _notifications.cancelAll();
   }
-}
-
-/// Background message handler (must be top-level or static)
-@pragma('vm:entry-point')
-Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
-  debugPrint('Handling background message: ${message.messageId}');
 }
