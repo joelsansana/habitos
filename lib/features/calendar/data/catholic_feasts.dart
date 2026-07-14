@@ -1,3 +1,5 @@
+import 'moveable_feasts.dart';
+
 class CatholicFeast {
   final String name;
   final int month;
@@ -56,7 +58,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'São João Bosco, Confessor', month: 1, day: 31),
 
     // February
-    CatholicFeast(name: 'Septuagesima Sunday', month: 2, day: 1),
     CatholicFeast(name: 'São Inácio de Antioquia, Bispo e Mártir', month: 2, day: 1),
     CatholicFeast(name: 'Purificação de Nossa Senhora', month: 2, day: 2, isHolyDayOfObligation: true),
     CatholicFeast(name: 'São Brás, Bispo e Mártir', month: 2, day: 3),
@@ -65,89 +66,48 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Tito, Bispo e Confessor', month: 2, day: 6, isFullAbstinence: true),
     CatholicFeast(name: 'Santa Dorotéia, Virgem e Mártir', month: 2, day: 6),
     CatholicFeast(name: 'São Romualdo, Abade', month: 2, day: 7),
-    CatholicFeast(name: 'Sexagesima Sunday', month: 2, day: 8),
     CatholicFeast(name: 'São João de Matha, Confessor', month: 2, day: 8),
     CatholicFeast(name: 'São Cirilo de Alexandria, Bispo', month: 2, day: 9),
     CatholicFeast(name: 'Santa Apolónia, Virgem e Mártir', month: 2, day: 9),
     CatholicFeast(name: 'Santa Escolástica, Virgem', month: 2, day: 10),
     CatholicFeast(name: 'Aparição de Nossa Senhora em Lourdes', month: 2, day: 11),
     CatholicFeast(name: 'Sete Fundadores da Ordem Servita, Confessores', month: 2, day: 12),
-    CatholicFeast(name: 'Quinquagesima Sunday', month: 2, day: 15),
     CatholicFeast(name: 'SS. Faustino e Jovita, Mártires', month: 2, day: 15),
-    CatholicFeast(name: 'Quarta-feira de Cinzas', month: 2, day: 18, isFullAbstinence: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 2, day: 19, isPartialAbstinence: true, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 2, day: 21, isPartialAbstinence: true, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 2, day: 23, isPartialAbstinence: true, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 2, day: 26, isPartialAbstinence: true, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 2, day: 28, isPartialAbstinence: true, isFastingDay: true),
     CatholicFeast(name: 'São Simeão, Bispo e Mártir', month: 2, day: 18),
-    CatholicFeast(name: '1º Domingo da Quaresma', month: 2, day: 22),
     CatholicFeast(name: 'Cátedra de São Pedro', month: 2, day: 22),
     CatholicFeast(name: 'São Paulo, Apóstolo', month: 2, day: 22),
     CatholicFeast(name: 'São Pedro Damião, Bispo e Doutor da Igreja', month: 2, day: 23),
     CatholicFeast(name: 'São Timóteo, Bispo e Mártir', month: 2, day: 23),
     CatholicFeast(name: 'São Matias, Apóstolo', month: 2, day: 24),
-    CatholicFeast(name: 'Quarta-feira das Quatro Tempuras', month: 2, day: 25, isFullAbstinence: true),
     CatholicFeast(name: 'São Gabriel da Dolorosa, Confessor', month: 2, day: 27, isFullAbstinence: true),
-    CatholicFeast(name: 'Sábado das Quatro Tempuras', month: 2, day: 28),
 
     // March
-    CatholicFeast(name: '2º Domingo da Quaresma', month: 3, day: 1),
     CatholicFeast(name: 'São Brás, Bispo e Mártir', month: 3, day: 2, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 3, isFastingDay: true),
     CatholicFeast(name: 'São Lúcio I, Papa e Mártir', month: 3, day: 4, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 5, isFastingDay: true),
     CatholicFeast(name: 'Santíssimas Perpetua e Felicitas, Mártires', month: 3, day: 6, isFullAbstinence: true, isFastingDay: true),
     CatholicFeast(name: 'São Tomás de Aquino, Confessor e Doutor da Igreja', month: 3, day: 7, isFastingDay: true),
-    CatholicFeast(name: '3º Domingo da Quaresma', month: 3, day: 8),
     CatholicFeast(name: 'Santa Francisca Romana, Viúva', month: 3, day: 9, isFastingDay: true),
     CatholicFeast(name: 'Santos Quarenta Mártires', month: 3, day: 10, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 11, isFastingDay: true),
     CatholicFeast(name: 'São Gregório Magno, Papa e Doutor da Igreja', month: 3, day: 12, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 13, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 14, isFastingDay: true),
-    CatholicFeast(name: '4º Domingo da Quaresma', month: 3, day: 15),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 16, isFastingDay: true),
     CatholicFeast(name: 'São Patrício, Bispo e Confessor', month: 3, day: 17, isFastingDay: true),
     CatholicFeast(name: 'São Cirilo de Jerusalém, Bispo e Doutor da Igreja', month: 3, day: 18, isFastingDay: true),
     CatholicFeast(name: 'São José, Esposo de Nossa Senhora', month: 3, day: 19, isHolyDayOfObligation: true, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 20, isFastingDay: true),
     CatholicFeast(name: 'São Bento, Abade', month: 3, day: 21, isFastingDay: true),
-    CatholicFeast(name: 'Domingo da Paixão', month: 3, day: 22),
     CatholicFeast(name: 'São Isidoro Lavrador', month: 3, day: 22),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 23, isFastingDay: true),
     CatholicFeast(name: 'São Gabriel, Arcanjo', month: 3, day: 24, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 26, isFastingDay: true),
     CatholicFeast(name: 'Nossa Senhora das Dores', month: 3, day: 27, isFullAbstinence: true, isFastingDay: true),
     CatholicFeast(name: 'São João Capistrano, Confessor', month: 3, day: 28, isFastingDay: true),
-    CatholicFeast(name: 'Domingo de Ramos', month: 3, day: 29),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 30, isFastingDay: true),
-    CatholicFeast(name: 'Quaresma - Dia de Jejum', month: 3, day: 31, isFastingDay: true),
     CatholicFeast(name: 'Anunciação do Senhor', month: 3, day: 25),
 
     // April
-    CatholicFeast(name: 'Segunda-feira Santa', month: 4, day: 1),
-    CatholicFeast(name: 'Terça-feira Santa', month: 4, day: 2),
-    CatholicFeast(name: 'Quarta-feira Santa', month: 4, day: 3),
-    CatholicFeast(name: 'Quinta-feira Santa', month: 4, day: 2, isHolyDayOfObligation: true),
-    CatholicFeast(name: 'Sexta-feira Santa', month: 4, day: 3, isFullAbstinence: true, isHolyDayOfObligation: true),
-    CatholicFeast(name: 'Sábado Santo', month: 4, day: 4, isPartialAbstinence: true),
-    CatholicFeast(name: 'Páscoa do Senhor', month: 4, day: 5, isHolyDayOfObligation: true),
     CatholicFeast(name: 'São Vicente Ferrer, Confessor', month: 4, day: 5),
-    CatholicFeast(name: 'Octava da Páscoa', month: 4, day: 7),
-    CatholicFeast(name: 'Octava da Páscoa', month: 4, day: 8),
-    CatholicFeast(name: 'Octava da Páscoa', month: 4, day: 9),
-    CatholicFeast(name: 'Octava da Páscoa - Sexta-feira', month: 4, day: 10, isFullAbstinence: true),
     CatholicFeast(name: 'São Leão I, Papa, Confessor e Doutor da Igreja', month: 4, day: 11),
-    CatholicFeast(name: 'Domingo da Oitava da Páscoa', month: 4, day: 12),
-    CatholicFeast(name: '2º Domingo após Páscoa', month: 4, day: 19),
     CatholicFeast(name: 'Santo Anselmo, Bispo, Confessor e Doutor da Igreja', month: 4, day: 21),
     CatholicFeast(name: 'Santos Sotero e Caio, Papas e Mártires', month: 4, day: 22),
     CatholicFeast(name: 'São Jorge, Mártir', month: 4, day: 23),
     CatholicFeast(name: 'São Fidelis de Sigmaringa, Mártir', month: 4, day: 24, isFullAbstinence: true),
     CatholicFeast(name: 'São Marcos, Evangelista', month: 4, day: 25),
     CatholicFeast(name: 'Litanias Maiores', month: 4, day: 25),
-    CatholicFeast(name: '3º Domingo após Páscoa', month: 4, day: 26),
     CatholicFeast(name: 'Santos Cleto e Marcelino, Papas e Mártires', month: 4, day: 26),
     CatholicFeast(name: 'São Pedro Canísio, Confessor e Doutor da Igreja', month: 4, day: 27),
     CatholicFeast(name: 'São Paulo da Cruz, Confessor', month: 4, day: 28),
@@ -166,28 +126,20 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Gregório Nazianzeno, Bispo e Doutor da Igreja', month: 5, day: 9),
     CatholicFeast(name: 'Santo Antonino, Bispo e Confessor', month: 5, day: 10),
     CatholicFeast(name: 'SS. Gordiano e Epimaco, Mártires', month: 5, day: 10),
-    CatholicFeast(name: 'Rogação - Dia de Preces', month: 5, day: 12),
     CatholicFeast(name: 'São Nereu, Mártir', month: 5, day: 12),
-    CatholicFeast(name: 'Rogação - Dia de Preces', month: 5, day: 13),
     CatholicFeast(name: 'São Roberto Belarmino, Bispo e Doutor da Igreja', month: 5, day: 13),
-    CatholicFeast(name: 'Ascensão do Senhor', month: 5, day: 14, isHolyDayOfObligation: true),
     CatholicFeast(name: 'São Bonifácio, Mártir', month: 5, day: 14),
     CatholicFeast(name: 'São João Baptista de La Salle, Confessor', month: 5, day: 15, isFullAbstinence: true),
     CatholicFeast(name: 'São Vidal, Mártir', month: 5, day: 18),
     CatholicFeast(name: 'São Pedro Celestino, Papa e Confessor', month: 5, day: 19),
     CatholicFeast(name: 'Santa Petronila, Virgem', month: 5, day: 19),
     CatholicFeast(name: 'São Bernardino de Siena, Confessor', month: 5, day: 20),
-    CatholicFeast(name: 'Abstinência', month: 5, day: 22, isFullAbstinence: true),
-    CatholicFeast(name: 'Pentecostes', month: 5, day: 24, isHolyDayOfObligation: true),
     CatholicFeast(name: 'São Gregório VII, Papa e Confessor', month: 5, day: 25),
     CatholicFeast(name: 'São Filipe Néri, Confessor', month: 5, day: 26),
-    CatholicFeast(name: 'Quarta-feira das Quatro Tempuras', month: 5, day: 27, isPartialAbstinence: true),
     CatholicFeast(name: 'São Beda o Venerável, Confessor e Doutor da Igreja', month: 5, day: 27),
     CatholicFeast(name: 'São João I, Papa e Mártir', month: 5, day: 27),
     CatholicFeast(name: 'Santo Agostinho de Cantuária, Bispo e Confessor', month: 5, day: 28),
-    CatholicFeast(name: 'Sexta-feira das Quatro Tempuras', month: 5, day: 29, isFullAbstinence: true),
     CatholicFeast(name: 'Santa Maria Madalena de Pazzoi, Virgem', month: 5, day: 29),
-    CatholicFeast(name: 'Sábado das Quatro Tempuras', month: 5, day: 30, isPartialAbstinence: true),
     CatholicFeast(name: 'São Félix I, Papa e Mártir', month: 5, day: 30),
     CatholicFeast(name: 'Domingo da Santíssima Trindade', month: 5, day: 31),
     CatholicFeast(name: 'Rainha de Todos os Santos', month: 5, day: 31),
@@ -195,32 +147,26 @@ class CatholicFeasts {
     // June
     CatholicFeast(name: 'Santa Ângela Mérici, Virgem', month: 6, day: 1),
     CatholicFeast(name: 'São Marcelino e Companheiros, Mártires', month: 6, day: 2),
-    CatholicFeast(name: 'Corpus Christi', month: 6, day: 4, isHolyDayOfObligation: true),
     CatholicFeast(name: 'São Francisco Caracciolo, Confessor', month: 6, day: 4),
     CatholicFeast(name: 'São Bonifácio, Bispo e Mártir', month: 6, day: 5, isFullAbstinence: true),
     CatholicFeast(name: 'São Norberto, Bispo', month: 6, day: 6),
-    CatholicFeast(name: '2º Domingo após Pentecostes', month: 6, day: 7),
     CatholicFeast(name: 'SS. Primo e Felicianus, Mártires', month: 6, day: 9),
     CatholicFeast(name: 'Santa Margarida, Rainha, Viúva', month: 6, day: 10),
     CatholicFeast(name: 'São Barnabé, Apóstolo', month: 6, day: 11),
-    CatholicFeast(name: 'Sagrado Coração de Jesus', month: 6, day: 12, isFullAbstinence: true),
     CatholicFeast(name: 'São Basílides e Companheiros, Mártires', month: 6, day: 12),
     CatholicFeast(name: 'Santo António de Pádua, Confessor e Doutor da Igreja', month: 6, day: 13),
-    CatholicFeast(name: '3º Domingo após Pentecostes', month: 6, day: 14),
     CatholicFeast(name: 'São Basílio o Grande, Bispo e Doutor da Igreja', month: 6, day: 14),
     CatholicFeast(name: 'São Efrém, Diácono e Doutor da Igreja', month: 6, day: 18),
     CatholicFeast(name: 'SS. Marco e Marceliano, Mártires', month: 6, day: 18),
     CatholicFeast(name: 'Santa Juliana de Falconieri, Virgem', month: 6, day: 19, isFullAbstinence: true),
     CatholicFeast(name: 'Santos Gervásio e Protásio, Mártires', month: 6, day: 19),
     CatholicFeast(name: 'São Silverio, Papa e Mártir', month: 6, day: 20),
-    CatholicFeast(name: '4º Domingo após Pentecostes', month: 6, day: 21),
     CatholicFeast(name: 'São Luís de Gonzaga, Confessor', month: 6, day: 21),
     CatholicFeast(name: 'São Paulino, Bispo e Confessor', month: 6, day: 22),
     CatholicFeast(name: 'Véspera do Nascimento de São João Batista', month: 6, day: 23),
     CatholicFeast(name: 'Nascimento de São João Batista', month: 6, day: 24, isHolyDayOfObligation: true),
     CatholicFeast(name: 'Santo Agostinho de Cantuária', month: 6, day: 25),
     CatholicFeast(name: 'Santos João e Paulo, Mártires', month: 6, day: 26, isFullAbstinence: true),
-    CatholicFeast(name: '5º Domingo após Pentecostes', month: 6, day: 28),
     CatholicFeast(name: 'Santo Ireneu, Bispo e Mártir', month: 6, day: 28),
     CatholicFeast(name: 'Véspera dos Santos Pedro e Paulo', month: 6, day: 28),
     CatholicFeast(name: 'Santos Pedro e Paulo, Apóstolos', month: 6, day: 29, isHolyDayOfObligation: true),
@@ -232,7 +178,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'SS. Processo e Martiniano, Mártires', month: 7, day: 2),
     CatholicFeast(name: 'São Leão II, Papa e Mártir', month: 7, day: 3, isFullAbstinence: true),
     CatholicFeast(name: 'Octavo dia dos Santos Pedro e Paulo', month: 7, day: 4),
-    CatholicFeast(name: '6º Domingo após Pentecostes', month: 7, day: 5),
     CatholicFeast(name: 'Santo António Maria Zaccaria, Bispo', month: 7, day: 5),
     CatholicFeast(name: 'Octavo dia dos Santos Pedro e Paulo', month: 7, day: 6),
     CatholicFeast(name: 'Santos Cirilo e Metódio, Bispos e Confessores', month: 7, day: 7),
@@ -240,7 +185,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'Sete Santos Irmãos Mártires', month: 7, day: 10, isFullAbstinence: true),
     CatholicFeast(name: 'Santa Rufina e Secunda, Virgens e Mártires', month: 7, day: 10),
     CatholicFeast(name: 'São Pio I, Papa e Mártir', month: 7, day: 11),
-    CatholicFeast(name: '7º Domingo após Pentecostes', month: 7, day: 12),
     CatholicFeast(name: 'São João Gualberto, Abade', month: 7, day: 12),
     CatholicFeast(name: 'SS. Nabor e Félix, Mártires', month: 7, day: 12),
     CatholicFeast(name: 'Santo Anacleto, Papa e Mártir', month: 7, day: 13),
@@ -250,7 +194,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Aleixo, Confessor', month: 7, day: 17, isFullAbstinence: true),
     CatholicFeast(name: 'São Camilo de Lellis, Confessor', month: 7, day: 18),
     CatholicFeast(name: 'Santa Sinforosa e seus sete filhos, Mártires', month: 7, day: 18),
-    CatholicFeast(name: '8º Domingo após Pentecostes', month: 7, day: 19),
     CatholicFeast(name: 'São Vicente de Paulo, Confessor', month: 7, day: 19),
     CatholicFeast(name: 'São Jerónimo Emiliani, Confessor', month: 7, day: 20),
     CatholicFeast(name: 'Santa Margarida, Virgem e Mártir', month: 7, day: 20),
@@ -261,7 +204,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'Santo Ignatius de Loyola', month: 7, day: 23),
     CatholicFeast(name: 'Santa Cristina, Virgem e Mártir', month: 7, day: 24, isFullAbstinence: true),
     CatholicFeast(name: 'São Tiago o Maior, Apóstolo', month: 7, day: 25),
-    CatholicFeast(name: '9º Domingo após Pentecostes', month: 7, day: 26),
     CatholicFeast(name: 'Santa Ana, Mãe de Nossa Senhora', month: 7, day: 26),
     CatholicFeast(name: 'São Pantaleão, Mártir', month: 7, day: 27),
     CatholicFeast(name: 'Santos Nazário, Celsus, Víctor I, e Inocêncio I, Mártires', month: 7, day: 28),
@@ -273,7 +215,6 @@ class CatholicFeasts {
     // August
     CatholicFeast(name: 'Santas Cadeias de São Pedro', month: 8, day: 1),
     CatholicFeast(name: 'Santos Macabeus, Mártires', month: 8, day: 1),
-    CatholicFeast(name: '10º Domingo após Pentecostes', month: 8, day: 2),
     CatholicFeast(name: 'São Afonso Maria de Ligório, Bispo e Doutor da Igreja', month: 8, day: 2),
     CatholicFeast(name: 'Invenção do Corpo de São Estêvão, Primeiro Mártir', month: 8, day: 3),
     CatholicFeast(name: 'São Domingos de Gusmão, Confessor', month: 8, day: 4),
@@ -283,7 +224,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Caetano, Confessor', month: 8, day: 7, isFullAbstinence: true),
     CatholicFeast(name: 'São Donato, Bispo e Mártir', month: 8, day: 7),
     CatholicFeast(name: 'São Ciriaco e Companheiros, Mártires', month: 8, day: 8),
-    CatholicFeast(name: '11º Domingo após Pentecostes', month: 8, day: 9),
     CatholicFeast(name: 'Véspera de São Lourenço', month: 8, day: 9),
     CatholicFeast(name: 'São Lourenço, Mártir', month: 8, day: 10),
     CatholicFeast(name: 'SS. Tibúrcio e Susana, Mártires', month: 8, day: 11),
@@ -292,7 +232,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'Véspera da Assunção de Nossa Senhora', month: 8, day: 14, isFullAbstinence: true),
     CatholicFeast(name: 'São Eusébio, Mártir', month: 8, day: 14),
     CatholicFeast(name: 'Assunção de Nossa Senhora', month: 8, day: 15, isHolyDayOfObligation: true),
-    CatholicFeast(name: '12º Domingo após Pentecostes', month: 8, day: 16),
     CatholicFeast(name: 'São Joaquim, Pai de Nossa Senhora', month: 8, day: 16),
     CatholicFeast(name: 'São Jacinto, Confessor', month: 8, day: 17),
     CatholicFeast(name: 'Santo Agostinho de Hipona', month: 8, day: 18),
@@ -301,7 +240,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'Santa Joana Frances de Chantal, Viúva', month: 8, day: 21, isFullAbstinence: true),
     CatholicFeast(name: 'Sagrado Coração de Nossa Senhora', month: 8, day: 22),
     CatholicFeast(name: 'SS. Timóteo e Companheiros, Mártires', month: 8, day: 22),
-    CatholicFeast(name: '13º Domingo após Pentecostes', month: 8, day: 23),
     CatholicFeast(name: 'São Filipe Benizzi, Confessor', month: 8, day: 23),
     CatholicFeast(name: 'São Bartolomeu, Apóstolo', month: 8, day: 24),
     CatholicFeast(name: 'São Luís, Rei e Confessor', month: 8, day: 25),
@@ -311,7 +249,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Hermes, Mártir', month: 8, day: 28),
     CatholicFeast(name: 'Decapitação de São João Batista', month: 8, day: 29),
     CatholicFeast(name: 'Santa Sabina, Mártir', month: 8, day: 29),
-    CatholicFeast(name: '14º Domingo após Pentecostes', month: 8, day: 30),
     CatholicFeast(name: 'Santa Rosa de Lima, Virgem', month: 8, day: 30),
     CatholicFeast(name: 'São Félix e Adaucto, Mártires', month: 8, day: 30),
     CatholicFeast(name: 'São Raimundo Nonato, Confessor', month: 8, day: 31),
@@ -321,9 +258,7 @@ class CatholicFeasts {
     CatholicFeast(name: 'Santos Doze Irmãos, Mártires', month: 9, day: 1),
     CatholicFeast(name: 'São Estêvão, Rei e Confessor', month: 9, day: 2),
     CatholicFeast(name: 'Santo Agostinho de Hipona', month: 9, day: 3, isFastingDay: true),
-    CatholicFeast(name: 'Abstinência', month: 9, day: 4, isFullAbstinence: true, isFastingDay: true),
     CatholicFeast(name: 'São Lourenço Justiniano, Bispo e Confessor', month: 9, day: 5),
-    CatholicFeast(name: '15º Domingo após Pentecostes', month: 9, day: 6),
     CatholicFeast(name: 'Natal de Nossa Senhora', month: 9, day: 8),
     CatholicFeast(name: 'São Adrián, Mártir', month: 9, day: 8),
     CatholicFeast(name: 'São Pedro Claver, Confessor', month: 9, day: 9),
@@ -331,28 +266,21 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Nicolau de Tolentino, Confessor', month: 9, day: 10),
     CatholicFeast(name: 'SS. Protus e Jacinto, Mártires', month: 9, day: 11, isFullAbstinence: true),
     CatholicFeast(name: 'Santíssimo Nome de Nossa Senhora', month: 9, day: 12),
-    CatholicFeast(name: '16º Domingo após Pentecostes', month: 9, day: 13),
     CatholicFeast(name: 'Exaltação da Santa Cruz', month: 9, day: 14),
     CatholicFeast(name: 'Sete Dores de Nossa Senhora', month: 9, day: 15),
     CatholicFeast(name: 'São Nicomedes, Mártir', month: 9, day: 15),
-    CatholicFeast(name: 'Quarta-feira das Quatro Tempuras', month: 9, day: 16, isPartialAbstinence: true),
     CatholicFeast(name: 'Santos Cornélio e Cipriano, Papa e Bispo, Mártires', month: 9, day: 16),
     CatholicFeast(name: 'Impressão das Chagas de São Francisco', month: 9, day: 17),
-    CatholicFeast(name: 'Sexta-feira das Quatro Tempuras', month: 9, day: 18, isFullAbstinence: true),
     CatholicFeast(name: 'São José de Cupertino, Confessor', month: 9, day: 18),
-    CatholicFeast(name: 'Sábado das Quatro Tempuras', month: 9, day: 19, isPartialAbstinence: true),
     CatholicFeast(name: 'São Januário e Companheiros, Mártires', month: 9, day: 19),
-    CatholicFeast(name: '17º Domingo após Pentecostes', month: 9, day: 20),
     CatholicFeast(name: 'São Mateus, Apóstolo e Evangelista', month: 9, day: 21),
     CatholicFeast(name: 'São Tomás de Vila Nova, Bispo e Confessor', month: 9, day: 22),
     CatholicFeast(name: 'Santos Maurício e Companheiros, Mártires', month: 9, day: 22),
     CatholicFeast(name: 'São Linus, Papa e Mártir', month: 9, day: 23),
     CatholicFeast(name: 'Santa Tecla, Virgem e Mártir', month: 9, day: 23),
     CatholicFeast(name: 'Nossa Senhora da Redenção', month: 9, day: 24),
-    CatholicFeast(name: 'Abstinência', month: 9, day: 25, isFullAbstinence: true),
     CatholicFeast(name: 'São Isaac Jogues e João de Brébeuf, Mártires', month: 9, day: 26),
     CatholicFeast(name: 'Santa Cipriano e Santa Justina, Mártires', month: 9, day: 26),
-    CatholicFeast(name: '18º Domingo após Pentecostes', month: 9, day: 27),
     CatholicFeast(name: 'Santos Cosme e Damião, Mártires', month: 9, day: 27),
     CatholicFeast(name: 'São Venceslau, Duque e Mártir', month: 9, day: 28),
     CatholicFeast(name: 'Dedicação de São Miguel Arcanjo', month: 9, day: 29),
@@ -362,7 +290,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Remégio, Bispo e Confessor', month: 10, day: 1),
     CatholicFeast(name: 'Santos Anjos Guardiões', month: 10, day: 2, isFullAbstinence: true),
     CatholicFeast(name: 'Santa Teresa de Lisieux, Virgem', month: 10, day: 3),
-    CatholicFeast(name: '19º Domingo após Pentecostes', month: 10, day: 4),
     CatholicFeast(name: 'São Francisco de Assis, Confessor', month: 10, day: 4),
     CatholicFeast(name: 'SS. Plácido e Companheiros, Mártires', month: 10, day: 5),
     CatholicFeast(name: 'São Bruno, Confessor', month: 10, day: 6),
@@ -373,32 +300,25 @@ class CatholicFeasts {
     CatholicFeast(name: 'São João Leonard, Confessor', month: 10, day: 9, isFullAbstinence: true),
     CatholicFeast(name: 'São Dionísio, Rustico e Eleutério, Mártires', month: 10, day: 9),
     CatholicFeast(name: 'São Francisco Borgia, Confessor', month: 10, day: 10),
-    CatholicFeast(name: '20º Domingo após Pentecostes', month: 10, day: 11),
     CatholicFeast(name: 'Maternidade de Nossa Senhora', month: 10, day: 11),
     CatholicFeast(name: 'São Eduardo, Rei e Confessor', month: 10, day: 13),
     CatholicFeast(name: 'São Calisto I, Papa e Mártir', month: 10, day: 14),
     CatholicFeast(name: 'Santa Teresa de Ávila, Virgem', month: 10, day: 15),
     CatholicFeast(name: 'Santa Hedwiges, Viúva', month: 10, day: 16, isFullAbstinence: true),
     CatholicFeast(name: 'Santa Margarida Maria Alacoque, Virgem', month: 10, day: 17),
-    CatholicFeast(name: '21º Domingo após Pentecostes', month: 10, day: 18),
     CatholicFeast(name: 'São Lucas, Evangelista', month: 10, day: 18),
     CatholicFeast(name: 'São Pedro de Alcântara, Confessor', month: 10, day: 19),
     CatholicFeast(name: 'São João Cantiano, Confessor', month: 10, day: 20),
     CatholicFeast(name: 'Santo Hilarião, Abade', month: 10, day: 21),
     CatholicFeast(name: 'SS. Úrsula e Companheiras, Virgens e Mártires', month: 10, day: 21),
-    CatholicFeast(name: 'Abstinência', month: 10, day: 23, isFullAbstinence: true),
     CatholicFeast(name: 'Santo Arcanjo Rafael', month: 10, day: 24),
-    CatholicFeast(name: '22º Domingo após Pentecostes', month: 10, day: 25),
-    CatholicFeast(name: 'Cristo Rei', month: 10, day: 25),
     CatholicFeast(name: 'SS. Crisanto e Daria, Mártires', month: 10, day: 25),
     CatholicFeast(name: 'São Evaristo, Papa e Mártir', month: 10, day: 26),
     CatholicFeast(name: 'Véspera dos Santos Simão e Judas', month: 10, day: 27),
     CatholicFeast(name: 'Santos Simão e Judas, Apóstolos', month: 10, day: 28),
-    CatholicFeast(name: 'Abstinência', month: 10, day: 30, isFullAbstinence: true),
     CatholicFeast(name: 'Véspera de Todos os Santos', month: 10, day: 31, isPartialAbstinence: true),
 
     // November
-    CatholicFeast(name: '23º Domingo após Pentecostes', month: 11, day: 1),
     CatholicFeast(name: 'Todos os Santos', month: 11, day: 1, isHolyDayOfObligation: true),
     CatholicFeast(name: 'Comemoração de Todos os Fiéis Defuntos', month: 11, day: 2),
     CatholicFeast(name: 'Octavo dia de Todos os Santos', month: 11, day: 3),
@@ -407,7 +327,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'Octavo dia de Todos os Santos', month: 11, day: 5),
     CatholicFeast(name: 'Octavo dia de Todos os Santos', month: 11, day: 6, isFullAbstinence: true),
     CatholicFeast(name: 'Octavo dia de Todos os Santos', month: 11, day: 7),
-    CatholicFeast(name: '24º Domingo após Pentecostes', month: 11, day: 8),
     CatholicFeast(name: 'Santos Quatro Mártires Coroados', month: 11, day: 8),
     CatholicFeast(name: 'Dedicácia da Basília do Salvador', month: 11, day: 9),
     CatholicFeast(name: 'São Teodoro, Mártir', month: 11, day: 9),
@@ -418,7 +337,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Martinho I, Papa e Mártir', month: 11, day: 12),
     CatholicFeast(name: 'São Didaco, Confessor', month: 11, day: 13, isFullAbstinence: true),
     CatholicFeast(name: 'São Josafat, Bispo e Mártir', month: 11, day: 14),
-    CatholicFeast(name: '25º Domingo após Pentecostes', month: 11, day: 15),
     CatholicFeast(name: 'Santo Alberto Magno, Bispo e Doutor da Igreja', month: 11, day: 15),
     CatholicFeast(name: 'Santa Gertrudes, Virgem', month: 11, day: 16),
     CatholicFeast(name: 'São Gregório Taumaturgo, Bispo e Confessor', month: 11, day: 17),
@@ -427,7 +345,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Pontaniano, Papa e Mártir', month: 11, day: 19),
     CatholicFeast(name: 'São Félix de Valois, Confessor', month: 11, day: 20, isFullAbstinence: true),
     CatholicFeast(name: 'Apresentação de Nossa Senhora', month: 11, day: 21),
-    CatholicFeast(name: '26º/Último Domingo após Pentecostes', month: 11, day: 22),
     CatholicFeast(name: 'Santa Cecília, Virgem e Mártir', month: 11, day: 22),
     CatholicFeast(name: 'São Clemente I, Papa e Mártir', month: 11, day: 23),
     CatholicFeast(name: 'Santa Felicitas, Mártir', month: 11, day: 23),
@@ -436,8 +353,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'Santa Catarina de Alexandria, Virgem e Mártir', month: 11, day: 25),
     CatholicFeast(name: 'Santo Silvestre, Abade', month: 11, day: 26),
     CatholicFeast(name: 'São Pedro de Alexandria, Bispo e Mártir', month: 11, day: 26),
-    CatholicFeast(name: 'Abstinência', month: 11, day: 27, isFullAbstinence: true),
-    CatholicFeast(name: '1º Domingo do Advento', month: 11, day: 29),
     CatholicFeast(name: 'São Saturnino, Mártir', month: 11, day: 29),
     CatholicFeast(name: 'Santo André, Apóstolo', month: 11, day: 30, isHolyDayOfObligation: true),
 
@@ -449,7 +364,6 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Crisólogo, Bispo e Doutor', month: 12, day: 4),
     CatholicFeast(name: 'Santa Bárbara, Virgem e Mártir', month: 12, day: 4, isFullAbstinence: true),
     CatholicFeast(name: 'Santo Sabas, Abade', month: 12, day: 5),
-    CatholicFeast(name: '2º Domingo do Advento', month: 12, day: 6),
     CatholicFeast(name: 'São Nicolau, Bispo e Confessor', month: 12, day: 6),
     CatholicFeast(name: 'Santo Ambrósio, Bispo e Doutor da Igreja', month: 12, day: 7),
     CatholicFeast(name: 'Imaculada Conceição de Nossa Senhora', month: 12, day: 8, isHolyDayOfObligation: true),
@@ -457,13 +371,8 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Melquisedec, Papa e Mártir', month: 12, day: 10),
     CatholicFeast(name: 'São Dâmaso I, Papa e Confessor', month: 12, day: 11, isFullAbstinence: true),
     CatholicFeast(name: 'Octavo dia da Imaculada Conceição', month: 12, day: 12),
-    CatholicFeast(name: '3º Domingo do Advento (Gaudete)', month: 12, day: 13),
     CatholicFeast(name: 'Santa Luzia, Virgem e Mártir', month: 12, day: 13),
-    CatholicFeast(name: 'Quarta-feira das Quatro Tempuras', month: 12, day: 16, isPartialAbstinence: true),
     CatholicFeast(name: 'São Eusébio, Bispo e Mártir', month: 12, day: 16),
-    CatholicFeast(name: 'Sexta-feira das Quatro Tempuras', month: 12, day: 18, isFullAbstinence: true),
-    CatholicFeast(name: 'Sábado das Quatro Tempuras', month: 12, day: 19, isPartialAbstinence: true),
-    CatholicFeast(name: '4º Domingo do Advento', month: 12, day: 20),
     CatholicFeast(name: 'Véspera de São Tomás, Apóstolo', month: 12, day: 20),
     CatholicFeast(name: 'São Tomás, Apóstolo', month: 12, day: 21),
     CatholicFeast(name: 'Santa Francisca Xavier Cabrini, Virgem', month: 12, day: 22),
@@ -478,7 +387,12 @@ class CatholicFeasts {
     CatholicFeast(name: 'São Silvestre I, Papa e Confessor', month: 12, day: 31),
   ];
 
-  /// Get feast for a specific date
+  /// Get feast for a specific date.
+  ///
+  /// NOTE: Year-unaware. For moveable feasts (Easter, Ash Wednesday,
+  /// etc.) this will only match if there's a static-table entry on
+  /// that month/day, which is no longer the case after the moveable-
+  /// feast cleanup. Use [getFeastForDateInYear] for year-aware lookups.
   static CatholicFeast? getFeastForDate(DateTime date) {
     for (final feast in feasts) {
       if (feast.month == date.month && feast.day == date.day) {
@@ -488,34 +402,26 @@ class CatholicFeasts {
     return null;
   }
 
-  /// Get all feasts for a specific month
+  /// Get all feasts for a specific month.
+  ///
+  /// Composes the static (fixed-date) feast table with the
+  /// year-aware moveable-feast projector. The result is correct for
+  /// any year, not just 2026.
   static List<CatholicFeast> getFeastsForMonth(int year, int month) {
-    // Adjust for moveable feasts (simplified)
-    final easter = _calculateEaster(year);
-    final pentecost = easter.add(const Duration(days: 49));
-    final ashWednesday = easter.subtract(const Duration(days: 46));
-    final corpusChristi = easter.add(const Duration(days: 60));
-
     final List<CatholicFeast> monthFeasts = [];
 
+    // Fixed-date feasts from the static table.
     for (final feast in feasts) {
       if (feast.month == month) {
         monthFeasts.add(feast);
       }
     }
 
-    // Add moveable feasts if they fall in this month
-    if (ashWednesday.month == month) {
-      monthFeasts.add(CatholicFeast(name: 'Quarta-feira de Cinzas', month: ashWednesday.month, day: ashWednesday.day));
-    }
-    if (easter.month == month) {
-      monthFeasts.add(CatholicFeast(name: 'Páscoa do Senhor', month: easter.month, day: easter.day));
-    }
-    if (pentecost.month == month) {
-      monthFeasts.add(CatholicFeast(name: 'Pentecostes', month: pentecost.month, day: pentecost.day));
-    }
-    if (corpusChristi.month == month) {
-      monthFeasts.add(CatholicFeast(name: 'Corpus Christi', month: corpusChristi.month, day: corpusChristi.day));
+    // Moveable feasts projected for the requested year.
+    for (final mf in MoveableFeasts.forYear(year)) {
+      if (mf.date.month == month) {
+        monthFeasts.add(mf.toCatholicFeast());
+      }
     }
 
     return monthFeasts..sort((a, b) => a.day.compareTo(b.day));
