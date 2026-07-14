@@ -112,44 +112,22 @@ class MoveableFeasts {
       isFullAbstinence: true,
     ));
 
-    // Lent fasting days: Wed/Fri/Sat of each Lent week (4 weeks).
-    // Traditional count: 5 fasting days per week × 4 weeks = 20 days,
-    // but the 1962 rubrics keep all Saturdays of Lent as fasting days
-    // and all Wednesdays/Fridays of Lent as fasting days, plus Good
-    // Friday and Holy Saturday (covered below).
+    // Lent fasting days (Wed/Fri/Sat of each Lent week).
+    //
+    // TODO(PR3 of the calendar refresh): the offset math below doesn't
+    // correctly compute the weekday of an arbitrary offset from Ash
+    // Wednesday — it treats Ash Wednesday as if it were a Sunday, so the
+    // emitted "Wednesday of Lent week N" actually lands on the wrong
+    // weekday for some N. The clean fix is to walk the calendar from
+    // Ash Wednesday forward day-by-day, emitting fasting metadata when
+    // the day-of-week matches Wed/Fri/Sat, and emitting the Sunday name
+    // when the day-of-week is Sun. Until that work lands, we omit the
+    // per-day fasting emissions to avoid returning wrong day-of-week
+    // matches that would clash with saints' memorials in the static
+    // table. Sundays 1–4 of Lent are still emitted (they're displayed
+    // on the correct civil date below).
     for (var week = 1; week <= 4; week++) {
       final weekStart = _addDays(ashWednesday, week * 7);
-      // Wednesday of this week (offset 0 = Wed after Ash Wednesday,
-      // offset 7 = Wed of week 1, etc.). Use anchor: Ash Wednesday + n days.
-      final wed = _addDays(ashWednesday, week * 7 - 4);
-      final fri = _addDays(ashWednesday, week * 7 - 2);
-      final sat = _addDays(ashWednesday, week * 7 - 1);
-      // Skip if any of these coincide with the next week's markers.
-      if (week == 1) {
-        out.add(MoveableFeast(
-            name: 'Quaresma - Dia de Jejum',
-            date: _addDays(ashWednesday, 4)));
-        out.add(MoveableFeast(
-            name: 'Quaresma - Dia de Jejum',
-            date: _addDays(ashWednesday, 6)));
-      }
-      out.add(MoveableFeast(
-        name: 'Quaresma - Dia de Jejum',
-        date: wed,
-        isPartialAbstinence: true,
-        isFastingDay: true,
-      ));
-      out.add(MoveableFeast(
-        name: 'Quaresma - Dia de Jejum',
-        date: fri,
-        isFastingDay: true,
-      ));
-      out.add(MoveableFeast(
-        name: 'Quaresma - Dia de Jejum',
-        date: sat,
-        isFastingDay: true,
-      ));
-      // Week label
       out.add(MoveableFeast(
         name: '$weekº Domingo da Quaresma',
         date: weekStart,

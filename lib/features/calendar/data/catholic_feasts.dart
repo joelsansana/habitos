@@ -389,11 +389,28 @@ class CatholicFeasts {
 
   /// Get feast for a specific date.
   ///
-  /// NOTE: Year-unaware. For moveable feasts (Easter, Ash Wednesday,
-  /// etc.) this will only match if there's a static-table entry on
-  /// that month/day, which is no longer the case after the moveable-
-  /// feast cleanup. Use [getFeastForDateInYear] for year-aware lookups.
+  /// Year-aware (as of PR2 of the calendar refresh).
+  ///
+  /// Precedence: moveable feasts are checked first; if the date is a
+  /// Sundays / Solemnities / week-day moveable observance (Easter,
+  /// Ascension, Pentecost, Ash Wednesday, Christ the King, etc.), it
+  /// wins over any same-date saint's memorial in the static table.
+  /// This matches traditional Catholic liturgical precedence where a
+  /// seasonal Solemnity is celebrated and the saint is commemorated
+  /// optionally (often moved to the closest free day).
+  ///
+  /// For dates without a moveable-feast projection, the static
+  /// fixed-table saints and holy days are returned.
   static CatholicFeast? getFeastForDate(DateTime date) {
+    // Moveable feasts win over static saints.
+    for (final mf in MoveableFeasts.forYear(date.year)) {
+      if (mf.date.year == date.year &&
+          mf.date.month == date.month &&
+          mf.date.day == date.day) {
+        return mf.toCatholicFeast();
+      }
+    }
+    // Static (fixed-date) table is the fallback.
     for (final feast in feasts) {
       if (feast.month == date.month && feast.day == date.day) {
         return feast;
@@ -401,6 +418,12 @@ class CatholicFeasts {
     }
     return null;
   }
+
+  /// Calendar-aware day lookup, exposed for tests and tooling that
+  /// already has the year in hand. Equivalent to
+  /// getFeastForDate(DateTime(year, month, day)).
+  static CatholicFeast? getFeastForYmd(int year, int month, int day) =>
+      getFeastForDate(DateTime(year, month, day));
 
   /// Get all feasts for a specific month.
   ///
