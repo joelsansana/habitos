@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'lectio_providers.dart';
-import '../../../l10n/app_localizations.dart';
 
 class LectioScreen extends ConsumerWidget {
   const LectioScreen({super.key});
@@ -63,7 +62,7 @@ class _LectioContent extends ConsumerWidget {
                         Text(
                           lectio.reference,
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Theme.of(context).colorScheme.onPrimaryContainer.withOpacity(0.8),
+                            color: Theme.of(context).colorScheme.onPrimaryContainer.withValues(alpha: 0.8),
                             fontStyle: FontStyle.italic,
                           ),
                         ),
@@ -113,7 +112,7 @@ class _StageIndicator extends StatelessWidget {
         color: Theme.of(context).colorScheme.surface,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),
@@ -314,7 +313,7 @@ class _OratioStage extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Card(
-          color: Theme.of(context).colorScheme.errorContainer.withOpacity(0.3),
+          color: Theme.of(context).colorScheme.errorContainer.withValues(alpha: 0.3),
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Text(
@@ -382,7 +381,7 @@ class _ContemplatioStage extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Card(
-          color: Theme.of(context).colorScheme.primaryContainer.withOpacity(0.3),
+          color: Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.3),
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -505,7 +504,7 @@ class _ReflectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: color.withOpacity(0.1),
+      color: color.withValues(alpha: 0.1),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
@@ -553,7 +552,7 @@ class _NavigationButtons extends StatelessWidget {
         color: Theme.of(context).colorScheme.surface,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 4,
             offset: const Offset(0, -2),
           ),

@@ -166,7 +166,7 @@ class _RosarioTab extends StatelessWidget {
         children: [
           // Mistérios do Dia
           Card(
-            color: _getMysteryColor(todaysMystery.color).withOpacity(0.2),
+            color: _getMysteryColor(todaysMystery.color).withValues(alpha: 0.2),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -317,7 +317,7 @@ class _MysteryMeditationTile extends StatelessWidget {
               width: 28,
               height: 28,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.2),
+                color: color.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
               ),
               child: Center(
