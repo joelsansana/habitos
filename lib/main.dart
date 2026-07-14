@@ -4,7 +4,10 @@ import 'features/habits/presentation/home_screen.dart';
 import 'features/calendar/presentation/calendar_screen.dart';
 import 'features/readings/presentation/readings_screen.dart';
 import 'features/profile/presentation/profile_screen.dart';
-import 'features/nfp/presentation/nfp_screen.dart';
+// NFP temporarily retired (2026-07-14). The screen still exists at
+// lib/features/nfp/presentation/nfp_screen.dart and can be re-added
+// to navigation in one commit when the feature comes back.
+// import 'features/nfp/presentation/nfp_screen.dart';
 import 'features/saint/presentation/saint_screen.dart';
 import 'features/lectio_divina/presentation/lectio_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -159,7 +162,6 @@ class _MainNavigationState extends State<MainNavigation> {
     HomeScreen(),
     CalendarScreen(),
     ReadingsScreen(),
-    NFPScreen(),
     ProfileScreen(),
     SaintScreen(),
     LectioScreen(),
@@ -191,11 +193,6 @@ class _MainNavigationState extends State<MainNavigation> {
             icon: Icon(Icons.book_outlined),
             selectedIcon: Icon(Icons.book),
             label: AppLocalizations.of(context)!.readingsTab,
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.favorite_outline),
-            selectedIcon: Icon(Icons.favorite),
-            label: AppLocalizations.of(context)!.nfpTab,
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outlined),
