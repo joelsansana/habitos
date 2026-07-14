@@ -521,6 +521,11 @@ class CatholicFeasts {
     return monthFeasts..sort((a, b) => a.day.compareTo(b.day));
   }
 
+  /// Calculate Easter Sunday for a given year using the Anonymous
+  /// Gregorian algorithm. Public so tests can pin the moveable-feast
+  /// pipeline independently of the static feast table.
+  static DateTime easterForYear(int year) => _calculateEaster(year);
+
   /// Calculate Easter Sunday using Anonymous Gregorian algorithm
   static DateTime _calculateEaster(int year) {
     final a = year % 19;
