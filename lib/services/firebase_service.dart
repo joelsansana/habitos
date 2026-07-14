@@ -1,8 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 
 class FirebaseService {
   static bool _initialized = false;
@@ -10,7 +8,7 @@ class FirebaseService {
   /// Initialize Firebase
   static Future<void> initialize() async {
     if (_initialized) return;
-    
+
     // Only initialize on supported platforms
     if (kIsWeb) {
       // For web, use default Firebase config
@@ -33,45 +31,6 @@ class FirebaseService {
       );
     }
     _initialized = true;
-  }
-
-  /// Get current user
-  static User? get currentUser => FirebaseAuth.instance.currentUser;
-
-  /// Sign in anonymously (for now)
-  static Future<User> signInAnonymously() async {
-    final credential = await FirebaseAuth.instance.signInAnonymously();
-    return credential.user!;
-  }
-
-  /// Sign in with Google
-  static Future<User?> signInWithGoogle() async {
-    final GoogleSignIn googleSignIn = GoogleSignIn();
-    
-    // Trigger the Google Sign-In flow
-    final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
-    
-    if (googleUser == null) return null; // User cancelled
-    
-    // Get the auth details
-    final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
-    
-    // Create credentials
-    final OAuthCredential credential = GoogleAuthProvider.credential(
-      accessToken: googleAuth.accessToken,
-      idToken: googleAuth.idToken,
-    );
-    
-    // Sign in to Firebase
-    final UserCredential userCredential = 
-        await FirebaseAuth.instance.signInWithCredential(credential);
-    
-    return userCredential.user;
-  }
-
-  /// Sign out
-  static Future<void> signOut() async {
-    await FirebaseAuth.instance.signOut();
   }
 
   // Firestore helpers
