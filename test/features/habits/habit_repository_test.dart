@@ -29,7 +29,7 @@ void main() {
           defaultTime: '08:00',
           completedDates: [DateTime.utc(2026, 7, 14)],
         ),
-        Habit(
+        const Habit(
           id: 'b',
           name: 'B',
           defaultTime: '20:00',

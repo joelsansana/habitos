@@ -9,8 +9,7 @@ import 'package:habitos/features/calendar/data/moveable_feasts.dart';
 void main() {
   group('MoveableFeasts.forYear(2026)', () {
     // Anchor values for 2026: Easter = April 5.
-    final year = 2026;
-    final easter = DateTime(2026, 4, 5);
+    const year = 2026;
 
     test('Septuagesima is 63 days before Easter', () {
       final result = MoveableFeasts.forYear(year);

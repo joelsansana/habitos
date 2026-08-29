@@ -73,21 +73,21 @@ class _DailyReadingsTab extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           
-          _ReadingCard(
+          const _ReadingCard(
             title: 'Primeira Leitura',
             reference: 'Génesis 22:1-18',
             text: 'Deus Put Abraham à prova e disse-lhe: "Toma o teu filho, o teu filho único Isaac, a quem amas, e vai para a terra de Moriah, e oferece-o ali em sacrifício..."',
           ),
           const SizedBox(height: 12),
           
-          _ReadingCard(
+          const _ReadingCard(
             title: 'Salmo Responsorial',
             reference: 'Salmo 116',
             text: 'Andarei na presença do Senhor, na terra dos vivos.',
           ),
           const SizedBox(height: 12),
           
-          _ReadingCard(
+          const _ReadingCard(
             title: 'Evangelho',
             reference: 'Marcos 9:2-10',
             text: 'E uma nuvem os cobriu, e veio uma voz da nuvem: "Este é o meu Filho amado; escutai-o."',
@@ -411,8 +411,6 @@ class _ViaSacraTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final viaSacra = PrayersData.ViaSacra;
-    
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(

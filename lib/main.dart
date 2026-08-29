@@ -223,31 +223,31 @@ class _MainNavigationState extends State<MainNavigation> {
         },
         destinations: [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
             label: AppLocalizations.of(context)!.homeTab,
           ),
           NavigationDestination(
-            icon: Icon(Icons.calendar_month_outlined),
-            selectedIcon: Icon(Icons.calendar_month),
+            icon: const Icon(Icons.calendar_month_outlined),
+            selectedIcon: const Icon(Icons.calendar_month),
             label: AppLocalizations.of(context)!.calendarTab,
           ),
           NavigationDestination(
-            icon: Icon(Icons.book_outlined),
-            selectedIcon: Icon(Icons.book),
+            icon: const Icon(Icons.book_outlined),
+            selectedIcon: const Icon(Icons.book),
             label: AppLocalizations.of(context)!.readingsTab,
           ),
           NavigationDestination(
-            icon: Icon(Icons.person_outlined),
-            selectedIcon: Icon(Icons.person),
+            icon: const Icon(Icons.person_outlined),
+            selectedIcon: const Icon(Icons.person),
             label: AppLocalizations.of(context)!.profileTab,
           ),
-          NavigationDestination(
+          const NavigationDestination(
             icon: Icon(Icons.church_outlined),
             selectedIcon: Icon(Icons.church),
             label: 'Santo',
           ),
-          NavigationDestination(
+          const NavigationDestination(
             icon: Icon(Icons.auto_stories_outlined),
             selectedIcon: Icon(Icons.auto_stories),
             label: 'Lectio',

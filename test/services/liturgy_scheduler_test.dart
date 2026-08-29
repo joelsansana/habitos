@@ -70,7 +70,7 @@ void main() {
         angelusEnabled: false,
         santoDoDiaEnabled: false,
         officeHoursEnabled: false,
-        massSchedules: [
+        massSchedules: const [
           MassScheduleEntry(
               weekday: 3, hour: 8, minute: 0, label: 'Missa da manhã'),
           MassScheduleEntry(
@@ -233,7 +233,7 @@ void main() {
     });
 
     test('massLabelForDate returns null when no Mass scheduled', () {
-      final prefs = const LiturgyPrefs();
+      const prefs = LiturgyPrefs();
       expect(
         massLabelForDate(DateTime(2026, 7, 15), prefs),
         isNull,
@@ -268,6 +268,65 @@ void main() {
       expect(parsed.hour, e.hour);
       expect(parsed.minute, e.minute);
       expect(parsed.label, e.label);
+    });
+  });
+
+  group('titles are distinct per stage', () {
+    // Regression test for the bug where both the pre-fire (10 min before)
+    // and the at-fire notifications shared the same title — so the
+    // canonical-time notification incorrectly said "em 10 minutos".
+    test('Santo do Dia pre-fire title mentions "em", at-fire does not', () {
+      final slots = liturgySlotsForDate(
+        date: DateTime(2026, 7, 15),
+        prefs: const LiturgyPrefs().copyWith(
+          quietHoursStart: 0,
+          quietHoursEnd: 0,
+          massTimeEnabled: false,
+          angelusEnabled: false,
+          officeHoursEnabled: false,
+        ),
+        todaySantoName: 'São Boaventura',
+      );
+      final pre = slots.firstWhere((s) => s.isPre);
+      final at = slots.firstWhere((s) => !s.isPre);
+      expect(pre.title, contains('em'));
+      expect(pre.title, isNot(equals(at.title)));
+      expect(at.title, isNot(contains('em 10')));
+    });
+
+    test('Angelus titles differ between pre and at', () {
+      final slots = liturgySlotsForDate(
+        date: DateTime(2026, 7, 15),
+        prefs: const LiturgyPrefs().copyWith(
+          quietHoursStart: 0,
+          quietHoursEnd: 0,
+          massTimeEnabled: false,
+          santoDoDiaEnabled: false,
+          officeHoursEnabled: false,
+        ),
+      );
+      // 3 pairs = 6 slots
+      final preTitles = slots.where((s) => s.isPre).map((s) => s.title).toSet();
+      final atTitles = slots.where((s) => !s.isPre).map((s) => s.title).toSet();
+      expect(preTitles.length, 1);
+      expect(atTitles.length, 1);
+      expect(preTitles.first, isNot(equals(atTitles.first)));
+    });
+
+    test('preRollMinutes is interpolated into pre-fire title', () {
+      final slots = liturgySlotsForDate(
+        date: DateTime(2026, 7, 15),
+        prefs: const LiturgyPrefs().copyWith(
+          quietHoursStart: 0,
+          quietHoursEnd: 0,
+          preRollMinutes: 15,
+          massTimeEnabled: false,
+          angelusEnabled: false,
+          officeHoursEnabled: false,
+        ),
+      );
+      final pre = slots.firstWhere((s) => s.isPre);
+      expect(pre.title, contains('15'));
     });
   });
 }

@@ -172,10 +172,10 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           
-          ListTile(
-            leading: const Icon(Icons.info),
-            title: const Text('Versão'),
-            subtitle: const Text('1.0.0'),
+          const ListTile(
+            leading: Icon(Icons.info),
+            title: Text('Versão'),
+            subtitle: Text('1.0.0'),
           ),
         ],
       ),

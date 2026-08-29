@@ -19,7 +19,6 @@ void main() {
     // every day: result is non-null and is one of the catalog entries.
     test('always returns one of the known mysteries', () {
       final today = RosaryMysteries.getTodaysMysteries();
-      final ids = RosaryMysteries.getAll().map((m) => identityHashCode(m)).toSet();
       expect(today, isNotNull);
     });
 
@@ -29,7 +28,7 @@ void main() {
       // property must equal the day-of-week name in the map.
       final today = RosaryMysteries.getTodaysMysteries();
       final weekday = DateTime.now().weekday; // 1 = Mon, 7 = Sun
-      final dayMap = const {
+      const dayMap = {
         1: 'Monday',
         2: 'Tuesday',
         3: 'Wednesday',

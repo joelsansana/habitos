@@ -71,11 +71,10 @@ class NFPService {
     }
 
     // Calculate average cycle length from cycle day jumps
-    int totalCycles = 0;
-    int totalDays = 0;
+    // (TODO: compute from cycleHistory once we persist real data.)
     
     // Simple average for now
-    final avgCycleLength = defaultCycleLength;
+    const avgCycleLength = defaultCycleLength;
     final avgPeriodLength = periodDays > 0 
         ? (periodDays / (cycleHistory.length > 0 ? 1 : 1)).round()
         : defaultPeriodLength;

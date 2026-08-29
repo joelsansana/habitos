@@ -53,13 +53,8 @@ class NfpNotifier extends StateNotifier<List<CycleDay>> {
 }
 
 final cycleStatsProvider = Provider<CycleStats>((ref) {
-  final history = ref.watch(nfpProvider);
-  // Sort history by date to calculate stats
-  final sortedHistory = List<CycleDay>.from(history)..sort((a, b) => a.date.compareTo(b.date));
-  
-  // This uses a simplistic implementation. 
-  // In a real app we'd call NFPService.calculateStats(sortedHistory);
-  // I will import and call it here if needed, but since it's an external file it won't compile without the import.
-  // Wait, I will just import it. Note: add import to top later. (I will do it now)
-  throw UnimplementedError();
+  // Soft-retired with NFP (see AGENTS.md / commit `chore/nfp-soft-retire`).
+  // The provider is kept so existing call-sites don't break, but it
+  // throws until the feature is reactivated.
+  throw UnimplementedError('NFP cycleStats is retired; see AGENTS.md.');
 });

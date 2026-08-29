@@ -141,13 +141,13 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               children: [
                 Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.purple.shade400)),
                 Text(' Festividade  ', style: Theme.of(context).textTheme.bodySmall),
-                Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.red)),
+                Container(width: 8, height: 8, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.red)),
                 Text(' Dia Santo  ', style: Theme.of(context).textTheme.bodySmall),
                 Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.blue.shade700)),
                 Text(' Abstenção Total  ', style: Theme.of(context).textTheme.bodySmall),
-                Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.orange)),
+                Container(width: 8, height: 8, decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.orange)),
                 Text(' Abstenção Parcial  ', style: Theme.of(context).textTheme.bodySmall),
-                Text('† ', style: TextStyle(color: Colors.brown, fontSize: 12, fontWeight: FontWeight.bold)),
+                const Text('† ', style: TextStyle(color: Colors.brown, fontSize: 12, fontWeight: FontWeight.bold)),
                 Text('Jejum', style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
@@ -350,7 +350,7 @@ class _DayCell extends StatelessWidget {
                       width: 5,
                       height: 5,
                       margin: const EdgeInsets.only(right: 1),
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.red,
                       ),
@@ -370,7 +370,7 @@ class _DayCell extends StatelessWidget {
                       width: 5,
                       height: 5,
                       margin: const EdgeInsets.only(left: 1),
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.orange,
                       ),
@@ -380,7 +380,7 @@ class _DayCell extends StatelessWidget {
                       width: 5,
                       height: 5,
                       margin: const EdgeInsets.only(left: 1),
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.brown,
                       ),
