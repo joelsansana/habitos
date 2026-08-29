@@ -32,10 +32,21 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file("key.jks")
-            storePassword = "habitos123"
-            keyAlias = "habitos"
-            keyPassword = "habitos123"
+            // Keystore credentials live in android/local.properties (which
+            // is gitignored). See local.properties.example for the shape.
+            // Reading them via project.findProperty() at config-time
+            // keeps them out of the tracked build script.
+            val storeFilePath = project.findProperty("RELEASE_STORE_FILE") as String?
+            val storePassword = project.findProperty("RELEASE_STORE_PASSWORD") as String?
+            val keyAlias = project.findProperty("RELEASE_KEY_ALIAS") as String?
+            val keyPassword = project.findProperty("RELEASE_KEY_PASSWORD") as String?
+            if (storeFilePath != null && storePassword != null &&
+                keyAlias != null && keyPassword != null) {
+                storeFile = file(storeFilePath)
+                this.storePassword = storePassword
+                this.keyAlias = keyAlias
+                this.keyPassword = keyPassword
+            }
         }
     }
 

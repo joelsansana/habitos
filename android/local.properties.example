@@ -1,0 +1,24 @@
+# Copy this file to local.properties and fill in the values for your
+# machine. local.properties is gitignored.
+#
+# The release signing config in app/build.gradle.kts reads these
+# properties via project.findProperty(). When ALL FOUR are present,
+# release builds are signed with this keystore; otherwise the build
+# produces an unsigned APK (good enough for CI smoke tests, not for
+# Play Store).
+#
+# To regenerate the keystore:
+#   keytool -genkey -v -keystore key.jks \
+#           -keyalg RSA -keysize 2048 -validity 10000 -alias habitos
+# Keep key.jks somewhere safe OUTSIDE the repo (e.g. ~/keystores/) and
+# point RELEASE_STORE_FILE at its absolute path.
+
+RELEASE_STORE_FILE=/absolute/path/to/key.jks
+RELEASE_STORE_PASSWORD=change-me
+RELEASE_KEY_ALIAS=habitos
+RELEASE_KEY_PASSWORD=change-me
+
+# Used by the Firebase / google-services plugin. Not present here on
+# purpose — google-services.json is gitignored. Drop a real one into
+# android/app/google-services.json for release builds to talk to
+# Firebase.
