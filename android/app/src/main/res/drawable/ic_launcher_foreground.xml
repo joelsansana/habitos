@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hábitos adaptive-icon foreground — Latin cross in white over the
+  brand purple background.
+
+  The 108x108 viewport is the standard adaptive icon canvas; the
+  inner 72x72 is the safe zone. Coordinates below keep the cross
+  centred within the safe zone.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Vertical bar of the cross (50..58 in x, 22..82 in y). -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,22 h8 v60 h-8 z" />
+
+    <!-- Horizontal bar of the cross (30..78 in x, 46..54 in y). -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,46 h48 v8 h-48 z" />
+</vector>

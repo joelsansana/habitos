@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Catholic Habits splash screen -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Purple background (Catholic purple) -->
-    <item android:drawable="@android:color/#7B2CBF" />
-    
-    <!-- Center icon -->
     <item>
-        <bitmap
-            android:gravity="center"
-            android:src="@mipmap/ic_launcher" />
+        <bitmap android:gravity="fill" android:src="@drawable/background"/>
     </item>
 </layer-list>
