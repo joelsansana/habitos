@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../l10n/app_localizations.dart';
 
 class NotificationSettings {
   bool morningPrayerReminder = true;
@@ -59,10 +60,11 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(notificationSettingsProvider);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Definições'),
+        title: Text(l10n.settingsTitle),
         centerTitle: true,
       ),
       body: ListView(
@@ -71,110 +73,110 @@ class SettingsScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              'Notificações',
+              l10n.settingsNotifications,
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
-          
+
           // Morning Prayer Reminder
           SwitchListTile(
-            title: const Text('Lembrete de Oração da Manhã'),
+            title: Text(l10n.settingsMorningPrayer),
             subtitle: Text(
-              settings.morningPrayerReminder 
+              settings.morningPrayerReminder
                   ? '${settings.morningReminderHour.toString().padLeft(2, '0')}:${settings.morningReminderMinute.toString().padLeft(2, '0')}'
-                  : 'Desativado'
+                  : l10n.settingsDisabled
             ),
             value: settings.morningPrayerReminder,
             onChanged: (value) {
               ref.read(notificationSettingsProvider.notifier).toggleMorningReminder(value);
             },
           ),
-          
+
           // Evening Prayer Reminder
           SwitchListTile(
-            title: const Text('Lembrete de Oração da Noite'),
+            title: Text(l10n.settingsEveningPrayer),
             subtitle: Text(
               settings.eveningPrayerReminder
                   ? '${settings.eveningReminderHour.toString().padLeft(2, '0')}:${settings.eveningReminderMinute.toString().padLeft(2, '0')}'
-                  : 'Desativado'
+                  : l10n.settingsDisabled
             ),
             value: settings.eveningPrayerReminder,
             onChanged: (value) {
               ref.read(notificationSettingsProvider.notifier).toggleEveningReminder(value);
             },
           ),
-          
+
           // Rosary Reminder
           SwitchListTile(
-            title: const Text('Lembrete do Rosário'),
+            title: Text(l10n.settingsRosary),
             subtitle: const Text('20:00'),
             value: settings.rosaryReminder,
             onChanged: (value) {
               ref.read(notificationSettingsProvider.notifier).toggleRosaryReminder(value);
             },
           ),
-          
+
           // Daily Reading Reminder
           SwitchListTile(
-            title: const Text('Lembrete de Leituras Diárias'),
+            title: Text(l10n.settingsDailyReadings),
             subtitle: const Text('08:00'),
             value: settings.dailyReadingReminder,
             onChanged: (value) {
               ref.read(notificationSettingsProvider.notifier).toggleDailyReadingReminder(value);
             },
           ),
-          
+
           const Divider(),
-          
+
           // Account Section
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              'Conta',
+              l10n.settingsAccount,
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
-          
+
           ListTile(
             leading: const Icon(Icons.cloud_sync),
-            title: const Text('Sincronizar dados'),
-            subtitle: const Text('Guardar na cloud'),
+            title: Text(l10n.settingsSyncData),
+            subtitle: Text(l10n.settingsSyncDataSubtitle),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
               // TODO: Implement sync
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Em desenvolvimento...')),
+                SnackBar(content: Text(l10n.settingsInDevelopment)),
               );
             },
           ),
-          
+
           ListTile(
             leading: const Icon(Icons.login),
-            title: const Text('Iniciar sessão'),
-            subtitle: const Text('Google ou email'),
+            title: Text(l10n.settingsSignIn),
+            subtitle: Text(l10n.settingsSignInSubtitle),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
               // TODO: Implement login
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Em desenvolvimento...')),
+                SnackBar(content: Text(l10n.settingsInDevelopment)),
               );
             },
           ),
-          
+
           const Divider(),
-          
+
           // About Section
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              'Sobre',
+              l10n.settingsAbout,
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
-          
+
           ListTile(
             leading: const Icon(Icons.info),
-            title: const Text('Versão'),
+            title: Text(l10n.settingsVersion),
             subtitle: const Text('1.0.0'),
           ),
         ],

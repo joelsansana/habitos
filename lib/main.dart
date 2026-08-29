@@ -137,6 +137,7 @@ class WelcomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: Center(
         child: Padding(
@@ -151,12 +152,12 @@ class WelcomeScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                'Hábitos',
+                l10n.welcomeHeadline,
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               const SizedBox(height: 8),
               Text(
-                'Grow in faith, one day at a time',
+                l10n.welcomeTagline,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Colors.grey,
                 ),
@@ -167,7 +168,7 @@ class WelcomeScreen extends ConsumerWidget {
                   ref.read(authStateProvider.notifier).state = true;
                 },
                 icon: const Icon(Icons.arrow_forward),
-                label: const Text('Get Started'),
+                label: Text(l10n.welcomeGetStarted),
               ),
             ],
           ),
@@ -243,14 +244,14 @@ class _MainNavigationState extends State<MainNavigation> {
             label: AppLocalizations.of(context)!.profileTab,
           ),
           NavigationDestination(
-            icon: Icon(Icons.church_outlined),
-            selectedIcon: Icon(Icons.church),
-            label: 'Santo',
+            icon: const Icon(Icons.church_outlined),
+            selectedIcon: const Icon(Icons.church),
+            label: AppLocalizations.of(context)!.saintTab,
           ),
           NavigationDestination(
-            icon: Icon(Icons.auto_stories_outlined),
-            selectedIcon: Icon(Icons.auto_stories),
-            label: 'Lectio',
+            icon: const Icon(Icons.auto_stories_outlined),
+            selectedIcon: const Icon(Icons.auto_stories),
+            label: AppLocalizations.of(context)!.lectioTab,
           ),
         ],
       ),

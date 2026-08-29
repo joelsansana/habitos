@@ -50,13 +50,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final today = DateTime.now();
-    final liturgicalSeason = _getLiturgicalSeason(today);
+    final season = _getLiturgicalSeason(today);
     final habits = ref.watch(habitsProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.habitsTitle),
+        title: Text(l10n.habitsTitle),
         centerTitle: true,
         backgroundColor: Theme.of(context).colorScheme.primaryContainer,
       ),
@@ -67,34 +68,34 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           children: [
             // Liturgical Season Card
             _LiturgicalCard(
-              season: liturgicalSeason,
-              color: _getLiturgicalColor(liturgicalSeason),
-              colorName: _getLiturgicalColorName(liturgicalSeason),
+              seasonLabel: _seasonLabel(context, season),
+              color: _getLiturgicalColor(season),
+              colorLabel: _colorLabel(context, season),
             ),
             const SizedBox(height: 16),
 
             // Saint of the Day
             if (_saintError != null)
               _ErrorCard(
-                title: 'Santo do Dia',
-                message: 'Não foi possível carregar',
+                title: l10n.homeSaintOfDay,
+                message: l10n.homeSaintLoadError,
                 onRetry: _loadSaintOfDay,
               )
             else if (_isLoadingSaint)
-              const _LoadingCard(title: 'Santo do Dia')
+              _LoadingCard(title: l10n.homeSaintOfDay)
             else if (_saintOfDay != null)
               _SaintCard(saint: _saintOfDay!)
             else
-              const _ErrorCard(
-                title: 'Santo do Dia',
-                message: 'Dados não disponíveis',
+              _ErrorCard(
+                title: l10n.homeSaintOfDay,
+                message: l10n.homeSaintNoData,
                 onRetry: null,
               ),
             const SizedBox(height: 16),
 
             // Today's Habits
             Text(
-              'Hábitos de Hoje',
+              l10n.homeHabitsToday,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 8),
@@ -105,60 +106,55 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  String _getLiturgicalSeason(DateTime date) {
+  /// Returns a stable identifier ('advent' / 'lent' / 'ordinary') for
+  /// the liturgical season in effect on [date]. Display strings come
+  /// from ARB via [_seasonLabel]; colors come from [_getLiturgicalColor].
+  LiturgicalSeason _getLiturgicalSeason(DateTime date) {
     final month = date.month;
-    if (month >= 1 && month <= 2 || month == 12) {
-      return 'Advento';
-    } else if (month >= 3 && month <= 5) {
-      return 'Quaresma';
-    } else if (month == 6) {
-      return 'Tempo Comum';
-    } else {
-      return 'Tempo Comum';
-    }
+    if (month == 12 || month <= 2) return LiturgicalSeason.advent;
+    if (month >= 3 && month <= 5) return LiturgicalSeason.lent;
+    return LiturgicalSeason.ordinary;
+  }
+
+  String _seasonLabel(BuildContext context, LiturgicalSeason s) {
+    final l10n = AppLocalizations.of(context)!;
+    return switch (s) {
+      LiturgicalSeason.advent => l10n.seasonAdvent,
+      LiturgicalSeason.lent => l10n.seasonLent,
+      LiturgicalSeason.ordinary => l10n.seasonOrdinary,
+    };
+  }
+
+  String _colorLabel(BuildContext context, LiturgicalSeason s) {
+    final l10n = AppLocalizations.of(context)!;
+    return switch (s) {
+      LiturgicalSeason.advent => l10n.seasonAdventColor,
+      LiturgicalSeason.lent => l10n.seasonLentColor,
+      LiturgicalSeason.ordinary => l10n.seasonOrdinaryColor,
+    };
   }
 
   // Liturgical colors based on season
-  Color _getLiturgicalColor(String season) {
-    switch (season) {
-      case 'Advento':
-        return const Color(0xFF6B4E71); // Violet/Purple
-      case 'Quaresma':
-        return const Color(0xFF8B4513); // Brown/Purple
-      case 'Páscoa':
-        return const Color(0xFFFFD700); // Gold/White
-      case 'Tempo Comum':
-        return const Color(0xFF228B22); // Green
-      default:
-        return const Color(0xFF228B22); // Green
-    }
-  }
-
-  String _getLiturgicalColorName(String season) {
-    switch (season) {
-      case 'Advento':
-        return 'Roxo';
-      case 'Quaresma':
-        return 'Roxo/Marrom';
-      case 'Páscoa':
-        return 'Dourado/Branco';
-      case 'Tempo Comum':
-        return 'Verde';
-      default:
-        return 'Verde';
-    }
+  Color _getLiturgicalColor(LiturgicalSeason season) {
+    return switch (season) {
+      LiturgicalSeason.advent => const Color(0xFF6B4E71), // Violet/Purple
+      LiturgicalSeason.lent => const Color(0xFF8B4513), // Brown/Purple
+      LiturgicalSeason.ordinary => const Color(0xFF228B22), // Green
+    };
   }
 }
 
+enum LiturgicalSeason { advent, lent, ordinary }
+
 class _LiturgicalCard extends StatelessWidget {
-  final String season;
+  final String seasonLabel;
   final Color color;
-  final String colorName;
+  final String colorLabel;
 
   const _LiturgicalCard({
-    required this.season,
+    required this.seasonLabel,
     required this.color,
-    required this.colorName,
+    required this.colorLabel,
   });
 
   @override
@@ -182,13 +178,13 @@ class _LiturgicalCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  season,
+                  seasonLabel,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 Row(
                   children: [
                     Text(
-                      'Tempo Litúrgico',
+                      AppLocalizations.of(context)!.homeLiturgicalTime,
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(width: 8),
@@ -199,7 +195,7 @@ class _LiturgicalCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        colorName,
+                        colorLabel,
                         style: const TextStyle(color: Colors.white, fontSize: 10),
                       ),
                     ),
@@ -221,6 +217,7 @@ class _SaintCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -232,7 +229,7 @@ class _SaintCard extends StatelessWidget {
                 const Icon(Icons.person),
                 const SizedBox(width: 8),
                 Text(
-                  'Santo do Dia',
+                  l10n.homeSaintOfDay,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ],
@@ -243,7 +240,7 @@ class _SaintCard extends StatelessWidget {
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             Text(
-              'Festividade: ${saint.feastDay}',
+              l10n.homeSaintFeast(saint.feastDay),
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 8),
@@ -328,7 +325,7 @@ class _ErrorCard extends StatelessWidget {
               TextButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),
-                label: const Text('Tentar novamente'),
+                label: Text(AppLocalizations.of(context)!.homeRetry),
               ),
             ],
           ],
@@ -392,7 +389,7 @@ class _HabitTile extends ConsumerWidget {
                     Icon(Icons.local_fire_department, size: 14, color: Colors.orange[700]),
                     const SizedBox(width: 2),
                     Text(
-                      '$streak dia${streak > 1 ? 's' : ''}',
+                      AppLocalizations.of(context)!.homeStreakDays(streak),
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.orange[700],
@@ -416,25 +413,26 @@ class _HabitTile extends ConsumerWidget {
   }
 
   void _showReminderDialog(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Lembrete: ${habit.name}'),
-        content: Text('Lembrete diário às ${habit.defaultTime}'),
+        title: Text(l10n.homeReminderTitle(habit.name)),
+        content: Text(l10n.homeReminderBody(habit.defaultTime)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
+            child: Text(l10n.homeReminderCancel),
           ),
           TextButton(
             onPressed: () {
               // TODO: Implement notification scheduling
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Lembrete configurado para ${habit.defaultTime}')),
+                SnackBar(content: Text(l10n.homeReminderConfigured(habit.defaultTime))),
               );
             },
-            child: const Text('Confirmar'),
+            child: Text(l10n.homeReminderSet),
           ),
         ],
       ),

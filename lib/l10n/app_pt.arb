@@ -8,11 +8,88 @@
   "readingsTab": "Devocional",
   "nfpTab": "PNF",
   "profileTab": "Perfil",
-  
+  "saintTab": "Santo",
+  "lectioTab": "Lectio",
+
   "habitsTitle": "Hábitos",
   "calendarTitle": "Calendário",
   "profileTitle": "Perfil",
   "readingsTitle": "Devocional",
+
+  "welcomeHeadline": "Hábitos",
+  "welcomeTagline": "Grow in faith, one day at a time",
+  "welcomeGetStarted": "Get Started",
+
+  "settingsNotifications": "Notificações",
+  "settingsMorningPrayer": "Lembrete de Oração da Manhã",
+  "settingsEveningPrayer": "Lembrete de Oração da Noite",
+  "settingsRosary": "Lembrete do Rosário",
+  "settingsDailyReadings": "Lembrete de Leituras Diárias",
+  "settingsDisabled": "Desativado",
+  "settingsAccount": "Conta",
+  "settingsSyncData": "Sincronizar dados",
+  "settingsSyncDataSubtitle": "Guardar na cloud",
+  "settingsSignIn": "Iniciar sessão",
+  "settingsSignInSubtitle": "Google ou email",
+  "settingsInDevelopment": "Em desenvolvimento...",
+
+  "homeLiturgicalTime": "Tempo Litúrgico",
+  "homeHabitsToday": "Hábitos de Hoje",
+  "homeSaintOfDay": "Santo do Dia",
+  "homeSaintFeast": "Festividade: {feastDay}",
+  "@homeSaintFeast": {
+    "placeholders": {
+      "feastDay": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSaintLoadError": "Não foi possível carregar",
+  "homeSaintNoData": "Dados não disponíveis",
+  "homeRetry": "Tentar novamente",
+  "homeReminderConfigured": "Lembrete configurado para {time}",
+  "@homeReminderConfigured": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeReminderTitle": "Lembrete: {habit}",
+  "@homeReminderTitle": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
+  "homeReminderBody": "Lembrete diário às {time}",
+  "@homeReminderBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeReminderSet": "Confirmar",
+  "homeReminderCancel": "Cancelar",
+  "homeStreakDays": "{count, plural, =1{1 dia} other{{count} dias}}",
+  "@homeStreakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "seasonAdvent": "Advento",
+  "seasonLent": "Quaresma",
+  "seasonEaster": "Páscoa",
+  "seasonOrdinary": "Tempo Comum",
+  "seasonAdventColor": "Roxo",
+  "seasonLentColor": "Roxo/Marrom",
+  "seasonEasterColor": "Dourado/Branco",
+  "seasonOrdinaryColor": "Verde",
 
   "nfpCycleTab": "Ciclo",
   "nfpPeriod": "Período",
@@ -25,7 +102,7 @@
   "nfpNextPeriod": "Próximo período",
   "nfpPreviousCycles": "Ciclos Anteriores",
   "nfpInDevelopment": "Em desenvolvimento...",
-  
+
   "readingsRosaryContent": "Conteúdo completo do Rosário...\n\n(em desenvolvimento)",
   "close": "Fechar",
   "readingsStationX": "Estação {stationNumber}",
@@ -38,7 +115,10 @@
     }
   },
   "readingsTapToMeditate": "Tap para meditar",
-  
+  "readingsFirstReading": "Primeira Leitura",
+  "readingsResponsorialPsalm": "Salmo Responsorial",
+  "readingsGospel": "Evangelho",
+
   "loading": "A carregar...",
   "error": "Ocorreu um erro.",
   "save": "Guardar",
@@ -48,6 +128,34 @@
   "profileHabitsCount": "Hábitos",
   "profileStreakDays": "Dias Seguidos",
   "profileTotalDays": "Total Dias",
+  "profileMemberSince": "Membro desde {month} {year}",
+  "@profileMemberSince": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSubscription": "Subscrição",
+  "profileFreePlan": "Plano Gratuito",
+  "profileFamily": "Família",
+  "profileHelpSupport": "Ajuda e Suporte",
+  "profileAbout": "Sobre",
+
+  "settingsTitle": "Definições",
+  "settingsAbout": "Sobre",
+  "settingsHelp": "Ajuda",
+  "settingsVersion": "Versão",
+  "settingsAppBlurb": "Hábitos católicos para crescer na fé, um dia de cada vez.",
+  "settingsUserManual": "Manual do utilizador",
+  "settingsUserManualSubtitle": "USER.md no repositório",
+  "settingsRepo": "Repositório",
+  "settingsRepoSubtitle": "github.com/joelsansana/habitos",
+  "settingsUserManualSnack": "Veja USER.md no repositório do projecto.",
+  "settingsRepoSnack": "Veja o repositório no GitHub.",
 
   "notificationsTitle": "Notificações",
   "notificationsEnabled": "Ativar Notificações",
@@ -63,6 +171,41 @@
   "notificationsNfpRemindersDesc": "Lembretes para registar sintomas",
   "notificationsInfoNote": "As notificações push requerem configuração adicional do Firebase Cloud Messaging.",
 
+  "notificationsLiturgy": "Notificações litúrgicas",
+  "notificationsMassTime": "Hora da Missa",
+  "notificationsMassTimeDesc": "Receber lembrete antes da Missa do dia",
+  "notificationsMassSchedule": "Horário da Missa",
+  "notificationsMassScheduleEmpty": "Sem horários configurados",
+  "notificationsMassScheduleEmptyTitle": "Nenhum horário de Missa configurado. Toque em \"Adicionar\" para começar.",
+  "notificationsMassScheduleEmptyHint": "Dica: peça à sua paróquia os horários habituais (incluindo a Vigília do Sábado e as missas de domingo).",
+  "notificationsSantoDoDia": "Santo do Dia",
+  "notificationsSantoDoDiaDesc": "Lembrete do santo celebrado no dia",
+  "notificationsAngelus": "Angelus (6h, 12h, 18h)",
+  "notificationsAngelusDesc": "Três toques ao dia para a oração do Anjo",
+  "notificationsOfficeHours": "Horas litúrgicas (Ofício)",
+  "notificationsOfficeHoursDesc": "Lauds, Tertia, Sexta, Nona, Vésperas",
+  "notificationsQuietHours": "Horário de silêncio",
+  "notificationsQuietHoursDisabled": "Desativado (sem horário de silêncio)",
+  "notificationsQuietHoursActive": "Silêncio entre {start} e {end}",
+  "@notificationsQuietHoursActive": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsAddSchedule": "Adicionar horário",
+  "notificationsDone": "Concluído",
+  "notificationsEditMassSchedule": "Editar horário de Missa",
+  "notificationsDayOfWeek": "Dia da semana",
+  "notificationsTime": "Hora",
+  "notificationsLabel": "Etiqueta",
+  "notificationsLabelHelper": "Ex: \"Missa da manhã\", \"Vigília do Sábado\", \"Missa dominical\"",
+  "notificationsDefaultMassLabel": "Missa",
+
   "lectioTitle": "Lectio Divina",
   "lectioLectio": "Lectio — Leitura",
   "lectioLectioDesc": "Leia lentamente o texto sagrado",
@@ -71,5 +214,26 @@
   "lectioOratio": "Oratio — Oração",
   "lectioOratioDesc": "Responda a Deus em oração",
   "lectioContemplatio": "Contemplatio — Contemplação",
-  "lectioContemplatioDesc": "Descanse na presença de Deus"
+  "lectioContemplatioDesc": "Descanse na presença de Deus",
+  "lectioStageReflection": "Para Reflexão",
+  "lectioStagePrayer": "Momento de Oração",
+  "lectioStageInteriorize": "Para Interiorizar",
+  "lectioOratioPrompt": "Escreva a sua resposta a Deus:",
+  "lectioOratioHint": "Deixe aqui os seus pensamentos, agradecimentos ou pedidos...",
+  "lectioClosing": "Que esta Lectio Divina vos aproxime de Deus.\n\nGuarde no coração a palavra ou frase que mais o tocou.",
+
+  "saintScreenLoadError": "Erro: {error}",
+  "@saintScreenLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+
+  "calendarLegendFeast": " Festividade  ",
+  "calendarLegendHolyDay": " Dia Santo  ",
+  "calendarLegendFullAbstinence": " Abstenção Total  ",
+  "calendarLegendPartialAbstinence": " Abstenção Parcial  ",
+  "calendarLegendFasting": "Jejum"
 }
