@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:habitos/l10n/app_localizations.dart';
+import '../../../l10n/app_localizations.dart';
 import '../domain/nfp_data.dart';
 import '../data/nfp_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

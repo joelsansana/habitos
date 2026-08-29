@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:habitos/l10n/app_localizations.dart';
+import '../../../l10n/app_localizations.dart';
 import '../data/prayers_data.dart';
 import '../data/rosary_mysteries.dart';
 
