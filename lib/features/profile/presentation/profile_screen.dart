@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:habitos/l10n/app_localizations.dart';
 import 'package:habitos/features/profile/presentation/notifications_screen.dart';
+import 'package:habitos/features/settings/settings_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -71,7 +72,13 @@ class ProfileScreen extends StatelessWidget {
             _MenuItem(
               icon: Icons.info,
               title: 'Sobre',
-              onTap: () {},
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => const SettingsScreen(),
+                  ),
+                );
+              },
             ),
           ],
         ),
