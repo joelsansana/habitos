@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/widgets/skeleton.dart';
 import 'saint_providers.dart';
 
 class SaintScreen extends ConsumerWidget {
@@ -138,8 +139,14 @@ class SaintScreen extends ConsumerWidget {
             ],
           ),
         ),
-        loading: () => const Center(
-          child: CircularProgressIndicator(),
+        loading: () => ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: 5,
+          itemBuilder: (_, __) => const Card(
+            margin: EdgeInsets.only(bottom: 8),
+            child: SkeletonListTile(),
+          ),
         ),
         error: (e, _) => Center(
           child: Text('Erro: $e'),
@@ -182,8 +189,14 @@ class _AllSaintsList extends ConsumerWidget {
           );
         },
       ),
-      loading: () => const Center(
-        child: CircularProgressIndicator(),
+      loading: () => ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: 5,
+        itemBuilder: (_, __) => const Card(
+          margin: EdgeInsets.only(bottom: 8),
+          child: SkeletonListTile(),
+        ),
       ),
       error: (e, _) => Center(
         child: Text('Erro: $e'),

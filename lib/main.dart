@@ -21,6 +21,7 @@ import 'services/notification_service.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
+import 'core/widgets/skeleton.dart';
 
 // Auth state provider - anonymous access, no login required
 final authStateProvider = StateProvider<bool>((ref) => false);
@@ -183,9 +184,23 @@ class LoadingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Centered app logo + animated skeleton under it — replaces the
+    // bare CircularProgressIndicator that used to live here. Shown
+    // very briefly (only between the FutureProvider resolving and
+    // the Welcome/MainNavigation swap) but worth polishing since
+    // it's the first frame users see on cold start.
     return const Scaffold(
       body: Center(
-        child: CircularProgressIndicator(),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.self_improvement, size: 64, color: Colors.deepPurple),
+            SizedBox(height: 24),
+            SkeletonBox(width: 160, height: 14),
+            SizedBox(height: 8),
+            SkeletonBox(width: 100, height: 14),
+          ],
+        ),
       ),
     );
   }

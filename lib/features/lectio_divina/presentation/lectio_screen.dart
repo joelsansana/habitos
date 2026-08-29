@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/widgets/skeleton.dart';
 import 'lectio_providers.dart';
 
 class LectioScreen extends ConsumerWidget {
@@ -16,7 +17,29 @@ class LectioScreen extends ConsumerWidget {
       ),
       body: lectioAsync.when(
         data: (lectio) => _LectioContent(lectio: lectio),
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: const [
+              SkeletonBox(width: 220, height: 22),
+              SizedBox(height: 8),
+              SkeletonBox(width: 140, height: 14),
+              SizedBox(height: 24),
+              SkeletonBox(height: 16),
+              SizedBox(height: 6),
+              SkeletonBox(height: 16),
+              SizedBox(height: 6),
+              SkeletonBox(height: 16, width: 240),
+              SizedBox(height: 24),
+              SkeletonBox(height: 14),
+              SizedBox(height: 6),
+              SkeletonBox(height: 14),
+              SizedBox(height: 6),
+              SkeletonBox(height: 14, width: 180),
+            ],
+          ),
+        ),
         error: (e, _) => Center(child: Text('Erro: $e')),
       ),
     );

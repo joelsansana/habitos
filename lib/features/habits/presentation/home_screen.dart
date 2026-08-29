@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:habitos/l10n/app_localizations.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../domain/habit.dart';
 import '../../readings/domain/saint.dart';
 import '../../readings/data/saint_service.dart';
@@ -276,8 +277,18 @@ class _LoadingCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            const Center(child: CircularProgressIndicator()),
+            const SizedBox(height: 12),
+            // Shape-faithful skeleton instead of a bare spinner — users
+            // see where the text will land before it arrives.
+            const SkeletonBox(height: 14),
+            const SizedBox(height: 10),
+            const SkeletonBox(height: 14, width: 200),
+            const SizedBox(height: 18),
+            const SkeletonBox(height: 12),
+            const SizedBox(height: 6),
+            const SkeletonBox(height: 12),
+            const SizedBox(height: 6),
+            const SkeletonBox(height: 12, width: 220),
           ],
         ),
       ),
