@@ -120,12 +120,19 @@ class _MenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      subtitle: subtitle != null ? Text(subtitle!) : null,
-      trailing: const Icon(Icons.chevron_right),
-      onTap: onTap,
+    // The leading icon has no semantic value on its own (an icon is
+    // just a glyph), so the icon is excluded and the title + subtitle
+    // are exposed as the actionable semantics for screen readers.
+    return MergeSemantics(
+      child: ListTile(
+        leading: ExcludeSemantics(child: Icon(icon)),
+        title: Text(title),
+        subtitle: subtitle != null ? Text(subtitle!) : null,
+        trailing: const ExcludeSemantics(
+          child: Icon(Icons.chevron_right),
+        ),
+        onTap: onTap,
+      ),
     );
   }
 }

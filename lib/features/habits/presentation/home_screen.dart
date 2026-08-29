@@ -353,11 +353,16 @@ class _HabitTile extends ConsumerWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: ListTile(
-        leading: Checkbox(
-          value: isCompleted,
-          onChanged: (value) {
-            ref.read(habitsProvider.notifier).toggleHabitCompletion(habit.id, today);
-          },
+        leading: Semantics(
+          // The Checkbox by itself announces as just "checkbox" with no
+          // context. Wrap so screen readers read the habit name + state.
+          label: '${habit.name}, ${isCompleted ? "concluído" : "por concluir"}',
+          child: Checkbox(
+            value: isCompleted,
+            onChanged: (value) {
+              ref.read(habitsProvider.notifier).toggleHabitCompletion(habit.id, today);
+            },
+          ),
         ),
         title: Text(
           habit.name,
@@ -380,26 +385,35 @@ class _HabitTile extends ConsumerWidget {
             ),
             if (streak > 0) ...[
               const SizedBox(width: 12),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: Colors.orange[100],
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.local_fire_department, size: 14, color: Colors.orange[700]),
-                    const SizedBox(width: 2),
-                    Text(
-                      '$streak dia${streak > 1 ? 's' : ''}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.orange[700],
-                        fontWeight: FontWeight.bold,
-                      ),
+              Semantics(
+                // Streak badge — announce the streak count instead of
+                // just the small visual decoration.
+                label: 'Sequência de $streak dia${streak > 1 ? "s" : ""}',
+                child: ExcludeSemantics(
+                  // The badge's inner Row contains redundant text/icons
+                  // — exclude them so TalkBack only hears the wrapper.
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.orange[100],
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                  ],
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.local_fire_department, size: 14, color: Colors.orange[700]),
+                        const SizedBox(width: 2),
+                        Text(
+                          '$streak dia${streak > 1 ? 's' : ''}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.orange[700],
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -407,6 +421,7 @@ class _HabitTile extends ConsumerWidget {
         ),
         trailing: IconButton(
           icon: const Icon(Icons.notifications_outlined),
+          tooltip: 'Configurar lembrete para ${habit.name}',
           onPressed: () {
             _showReminderDialog(context, ref);
           },
