@@ -32,6 +32,7 @@
 | 2026-07-14 | Calendar refresh PR2 — year-aware `getFeastForDate` | `feat/calendar-moveable-feasts-pr2` | `febb690` (merge `5afdb34`) |
 | 2026-07-14 | Calendar refresh PR3 — edge cases (Lent weekdays, Ember Days, Sundays after Easter 6, Rogation Wed) | `feat/calendar-moveable-feasts-pr3` | `86c1807` (merge `05e7c48`) |
 | 2026-07-14 | Adiciona MIT LICENSE, USER/ADMIN/AGENTS | `docs/catholic-app-foundation-pack-2026-07-14` | pendente |
+| 2026-08-29 | BFG recipe para reescrever história de segredos (`docs/SECRET_HISTORY_REWRITE.md`) | `docs/secret-history-rewrite` | manual — BFG fora do scope do agente |
 
 ## Decisões arquitecturais (com rationale)
 
