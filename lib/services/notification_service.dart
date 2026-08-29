@@ -8,10 +8,16 @@ import 'liturgy_scheduler.dart';
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
-  NotificationService._internal();
+  NotificationService._internal() : _notifications = FlutterLocalNotificationsPlugin();
 
-  final FlutterLocalNotificationsPlugin _notifications =
-      FlutterLocalNotificationsPlugin();
+  /// Test-only constructor — accepts an injected plugin so unit
+  /// tests can verify ID-allocation and cancel/re-schedule semantics
+  /// without touching the platform channel.
+  @visibleForTesting
+  NotificationService.forTesting(FlutterLocalNotificationsPlugin plugin)
+      : _notifications = plugin;
+
+  final FlutterLocalNotificationsPlugin _notifications;
 
   bool _initialized = false;
 
@@ -326,7 +332,7 @@ class NotificationService {
 
     for (final s in slots) {
       final idx = kindCounters[s.kind] = (kindCounters[s.kind] ?? 0) + 1;
-      final id = _litIdFor(s.kind, idx, s.isPre);
+      final id = litIdFor(s.kind, idx, s.isPre);
       final scheduledTime = _nextInstanceOfTime(s.hour, s.minute);
 
       await _notifications.zonedSchedule(
@@ -396,17 +402,18 @@ class NotificationService {
 
 /// Map a (kind, slot-index, isPre) tuple to a stable notification ID.
 ///
-///
-/// Layout:
-///   100–109  mass at (slots 0–9)
-///   200–209  santo at (slots 0–9)
-///   300–309  angelus at (slots 0–9)
-///   400–409  office at (slots 0–9)
-///   600–609  mass pre
-///   700–709  santo pre
-///   800–809  angelus pre
-///   900–909  office pre
-int _litIdFor(String kind, int slotIndex, bool isPre) {
+/// Layout (each kind reserves a 100-ID block, split into at-fire and
+/// pre-fire halves):
+///   100–149  mass at (slots 1..49)
+///   200–249  santo at (slots 1..49)
+///   300–349  angelus at (slots 1..49)
+///   400–449  office at (slots 1..49)
+///   150–199  mass pre  (at + 50 + idx)
+///   250–299  santo pre
+///   350–399  angelus pre
+///   450–499  office pre
+@visibleForTesting
+int litIdFor(String kind, int slotIndex, bool isPre) {
   final kindBase = switch (kind) {
     'mass' => 100,
     'santo' => 200,
@@ -414,9 +421,12 @@ int _litIdFor(String kind, int slotIndex, bool isPre) {
     'office' => 400,
     _ => throw ArgumentError('Unknown liturgy kind: $kind'),
   };
-  // 5 slots per kind is enough for every current case.
-  if (slotIndex < 1 || slotIndex > 9) {
+  // Each kind gets 100 IDs (1..99), split 1..49 for at-fire and
+  // 51..99 (via +50 offset) for pre-fire. Office hours alone emits
+  // 10 slots (5 times × pre+at); mass can grow further. Anything
+  // beyond 49 per stage is rejected so the layout stays sane.
+  if (slotIndex < 1 || slotIndex > 49) {
     throw ArgumentError('Liturgy slot index out of range: $slotIndex');
   }
-  return isPre ? kindBase + 500 + slotIndex : kindBase + slotIndex;
+  return isPre ? kindBase + 50 + slotIndex : kindBase + slotIndex;
 }
