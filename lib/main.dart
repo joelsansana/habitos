@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'services/firebase_service.dart';
 import 'features/habits/presentation/home_screen.dart';
@@ -32,39 +33,45 @@ final isLoadingProvider = StateProvider<bool>((ref) => true);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Initialize Firebase
   await FirebaseService.initialize();
-  
+
   final prefs = await SharedPreferences.getInstance();
 
-  // Initialize notifications
-  final notificationService = NotificationService();
-  await notificationService.initialize();
+  // flutter_local_notifications doesn't support the web platform.
+  // Skip the entire notification stack on web so the app doesn't
+  // throw at startup. The Web tab in the UI is still functional —
+  // it just renders without ever calling into the notification
+  // plugin (which would otherwise throw PlatformException).
+  if (!kIsWeb) {
+    final notificationService = NotificationService();
+    await notificationService.initialize();
 
-  // Schedule today's liturgy batch on startup using the loaded prefs.
-  // The notificationPreferencesProvider isn't available outside
-  // ProviderScope, so we read SharedPreferences directly for the
-  // initial schedule; subsequent changes are picked up by the
-  // ref.listen in CatholicHabitsApp.
-  try {
-    final litJson = prefs.getString('notification_liturgy_prefs');
-    final liturgy = litJson != null
-        ? NotificationPreferences.liturgyFromJson(
-            jsonDecode(litJson) as Map<String, dynamic>)
-            .liturgy
-        : const LiturgyPrefs();
-    await notificationService.scheduleLiturgyForDay(
-      day: DateTime.now(),
-      prefs: liturgy,
-    );
-  } catch (_) {
-    // Best-effort: schedule with defaults if the persisted JSON is
-    // malformed on first run after upgrade.
-    await notificationService.scheduleLiturgyForDay(
-      day: DateTime.now(),
-      prefs: const LiturgyPrefs(),
-    );
+    // Schedule today's liturgy batch on startup using the loaded prefs.
+    // The notificationPreferencesProvider isn't available outside
+    // ProviderScope, so we read SharedPreferences directly for the
+    // initial schedule; subsequent changes are picked up by the
+    // ref.listen in CatholicHabitsApp.
+    try {
+      final litJson = prefs.getString('notification_liturgy_prefs');
+      final liturgy = litJson != null
+          ? NotificationPreferences.liturgyFromJson(
+              jsonDecode(litJson) as Map<String, dynamic>)
+              .liturgy
+          : const LiturgyPrefs();
+      await notificationService.scheduleLiturgyForDay(
+        day: DateTime.now(),
+        prefs: liturgy,
+      );
+    } catch (_) {
+      // Best-effort: schedule with defaults if the persisted JSON is
+      // malformed on first run after upgrade.
+      await notificationService.scheduleLiturgyForDay(
+        day: DateTime.now(),
+        prefs: const LiturgyPrefs(),
+      );
+    }
   }
 
   runApp(
@@ -86,18 +93,21 @@ class CatholicHabitsApp extends ConsumerWidget {
 
     // Whenever notification preferences change, rebuild today's liturgy
     // schedule. Idempotent — NotificationService cancels the previous
-    // batch first.
-    ref.listen<NotificationPreferences>(
-      notificationPreferencesProvider,
-      (prev, next) {
-        if (!next.notificationsEnabled) return;
-        // No need to await — the OS schedules asynchronously.
-        NotificationService().scheduleLiturgyForDay(
-          day: DateTime.now(),
-          prefs: next.liturgy,
-        );
-      },
-    );
+    // batch first. Skipped on web where flutter_local_notifications is
+    // unsupported (see main()).
+    if (!kIsWeb) {
+      ref.listen<NotificationPreferences>(
+        notificationPreferencesProvider,
+        (prev, next) {
+          if (!next.notificationsEnabled) return;
+          // No need to await — the OS schedules asynchronously.
+          NotificationService().scheduleLiturgyForDay(
+            day: DateTime.now(),
+            prefs: next.liturgy,
+          );
+        },
+      );
+    }
 
     return MaterialApp(
       title: 'Hábitos',
