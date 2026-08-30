@@ -2,10 +2,14 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- SCHEDULE_EXACT_ALARM is the user-resettable exact-alarm permission
+         in Android 12+; we request it at runtime via AlarmManager. We
+         intentionally do NOT request USE_EXACT_ALARM — that one is
+         reserved for system/calendar/clock apps and Play Store will
+         reject the listing if a non-eligible app uses it. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
     <application
-        android:label="Catholic Habits"
+        android:label="Hábitos"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

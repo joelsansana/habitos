@@ -23,7 +23,12 @@ android {
 
     defaultConfig {
         applicationId = "com.sansana.habit"
-        minSdk = flutter.minSdkVersion
+        // Explicit minSdk = 23 (Android 6.0). The Flutter default (21)
+        // predates runtime notification permissions and several
+        // notification APIs we rely on. Bumping to 23 doesn't
+        // meaningfully shrink our addressable market but lets us
+        // assume modern permission semantics everywhere.
+        minSdk = 23
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
