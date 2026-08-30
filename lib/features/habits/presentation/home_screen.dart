@@ -2,58 +2,20 @@ import 'package:flutter/material.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/habit.dart';
 import '../../readings/domain/saint.dart';
-import '../../readings/data/saint_service.dart';
+import '../../saint/presentation/saint_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'habit_providers.dart';
 
-class HomeScreen extends ConsumerStatefulWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  ConsumerState<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends ConsumerState<HomeScreen> {
-  Saint? _saintOfDay;
-  bool _isLoadingSaint = true;
-  String? _saintError;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadSaintOfDay();
-  }
-
-  Future<void> _loadSaintOfDay() async {
-    setState(() {
-      _isLoadingSaint = true;
-      _saintError = null;
-    });
-    
-    try {
-      final saint = await SaintService.getSaintOfDay();
-      if (mounted) {
-        setState(() {
-          _saintOfDay = saint;
-          _isLoadingSaint = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _saintError = e.toString();
-          _isLoadingSaint = false;
-        });
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final today = DateTime.now();
     final season = _getLiturgicalSeason(today);
     final habits = ref.watch(habitsProvider);
+    final saintAsync = ref.watch(saintOfDayProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -74,23 +36,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
             const SizedBox(height: 16),
 
-            // Saint of the Day
-            if (_saintError != null)
-              _ErrorCard(
-                title: l10n.homeSaintOfDay,
-                message: l10n.homeSaintLoadError,
-                onRetry: _loadSaintOfDay,
-              )
-            else if (_isLoadingSaint)
-              _LoadingCard(title: l10n.homeSaintOfDay)
-            else if (_saintOfDay != null)
-              _SaintCard(saint: _saintOfDay!)
-            else
-              _ErrorCard(
-                title: l10n.homeSaintOfDay,
-                message: l10n.homeSaintNoData,
-                onRetry: null,
-              ),
+            // Saint of the Day — driven by the riverpod provider rather
+            // than a hand-rolled setState() (E3 fix). Retry invalidates the
+            // provider; the rest of the loading/error/data branches map
+            // AsyncValue to UI directly.
+            ...switch (saintAsync) {
+              AsyncData(:final value) => [_SaintCard(saint: value)],
+              AsyncError() => [
+                  _ErrorCard(
+                    title: l10n.homeSaintOfDay,
+                    message: l10n.homeSaintLoadError,
+                    onRetry: () => ref.invalidate(saintOfDayProvider),
+                  ),
+                ],
+              _ => [_LoadingCard(title: l10n.homeSaintOfDay)],
+            },
             const SizedBox(height: 16),
 
             // Today's Habits
