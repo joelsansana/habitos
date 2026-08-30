@@ -17,6 +17,7 @@
 | CI | GitHub Actions em `.github/workflows/ci.yml` |
 | License | MIT |
 | Plataforma primária | Android (Firebase Firestore para sync opcional) |
+| Release flow | `release.yml` triggered por tags `v*` (ver § Release workflow abaixo) |
 
 ### Histórico recente (Jul 2026)
 
@@ -32,6 +33,31 @@
 | 2026-07-14 | Calendar refresh PR2 — year-aware `getFeastForDate` | `feat/calendar-moveable-feasts-pr2` | `febb690` (merge `5afdb34`) |
 | 2026-07-14 | Calendar refresh PR3 — edge cases (Lent weekdays, Ember Days, Sundays after Easter 6, Rogation Wed) | `feat/calendar-moveable-feasts-pr3` | `86c1807` (merge `05e7c48`) |
 | 2026-07-14 | Adiciona MIT LICENSE, USER/ADMIN/AGENTS | `docs/catholic-app-foundation-pack-2026-07-14` | pendente |
+| 2026-08-29 | Release workflow tag-driven (`release.yml`); `build-name` da tag, `build-number` do `GITHUB_RUN_NUMBER` | `chore/version-automation` | (ver § Release workflow abaixo) |
+
+### Release workflow
+
+Como versionar e produzir uma release:
+
+1. Decide a versão semver (e.g. `1.2.0`).
+2. `git tag -a v1.2.0 -m "Release 1.2.0 — descrição curta"`.
+3. `git push origin v1.2.0`.
+
+A `.github/workflows/release.yml` corre nessa tag push e:
+
+- Constrói o APK release com `--build-name=v1.2.0`
+  (`${GITHUB_REF_NAME#v}`) e `--build-number=${GITHUB_RUN_NUMBER}`.
+- Carrega o APK como artefacto nomeado
+  `habitos-1.2.0-apk` (30 dias retention).
+- Anexa o APK à GitHub Release com auto-generated release notes.
+
+A versão em `pubspec.yaml` (1.0.0+1) fica como o valor *base* usado
+por debug builds locais; CI ignora-a em favor da tag. Quando houver
+uma release real, faz um commit subsequente a fazer `version:` match
+a tag — só assim debug e release builds mostram a mesma versão no
+ecrã About.
+
+Para um build ad-hoc (sem tag) usa *Run workflow* na tab Actions.
 
 ## Decisões arquitecturais (com rationale)
 
