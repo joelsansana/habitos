@@ -130,6 +130,18 @@ abstract class AppLocalizations {
   /// **'Perfil'**
   String get profileTab;
 
+  /// No description provided for @saintTab.
+  ///
+  /// In pt, this message translates to:
+  /// **'Santo'**
+  String get saintTab;
+
+  /// No description provided for @lectioTab.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lectio'**
+  String get lectioTab;
+
   /// No description provided for @habitsTitle.
   ///
   /// In pt, this message translates to:
@@ -153,6 +165,222 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Devocional'**
   String get readingsTitle;
+
+  /// No description provided for @welcomeHeadline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hábitos'**
+  String get welcomeHeadline;
+
+  /// No description provided for @welcomeTagline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Grow in faith, one day at a time'**
+  String get welcomeTagline;
+
+  /// No description provided for @welcomeGetStarted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Get Started'**
+  String get welcomeGetStarted;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsMorningPrayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete de Oração da Manhã'**
+  String get settingsMorningPrayer;
+
+  /// No description provided for @settingsEveningPrayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete de Oração da Noite'**
+  String get settingsEveningPrayer;
+
+  /// No description provided for @settingsRosary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete do Rosário'**
+  String get settingsRosary;
+
+  /// No description provided for @settingsDailyReadings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete de Leituras Diárias'**
+  String get settingsDailyReadings;
+
+  /// No description provided for @settingsDisabled.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desativado'**
+  String get settingsDisabled;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsSyncData.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizar dados'**
+  String get settingsSyncData;
+
+  /// No description provided for @settingsSyncDataSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guardar na cloud'**
+  String get settingsSyncDataSubtitle;
+
+  /// No description provided for @settingsSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Iniciar sessão'**
+  String get settingsSignIn;
+
+  /// No description provided for @settingsSignInSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Google ou email'**
+  String get settingsSignInSubtitle;
+
+  /// No description provided for @settingsInDevelopment.
+  ///
+  /// In pt, this message translates to:
+  /// **'Em desenvolvimento...'**
+  String get settingsInDevelopment;
+
+  /// No description provided for @homeLiturgicalTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo Litúrgico'**
+  String get homeLiturgicalTime;
+
+  /// No description provided for @homeHabitsToday.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hábitos de Hoje'**
+  String get homeHabitsToday;
+
+  /// No description provided for @homeSaintOfDay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Santo do Dia'**
+  String get homeSaintOfDay;
+
+  /// No description provided for @homeSaintFeast.
+  ///
+  /// In pt, this message translates to:
+  /// **'Festividade: {feastDay}'**
+  String homeSaintFeast(String feastDay);
+
+  /// No description provided for @homeSaintLoadError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar'**
+  String get homeSaintLoadError;
+
+  /// No description provided for @homeSaintNoData.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados não disponíveis'**
+  String get homeSaintNoData;
+
+  /// No description provided for @homeRetry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar novamente'**
+  String get homeRetry;
+
+  /// No description provided for @homeReminderConfigured.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete configurado para {time}'**
+  String homeReminderConfigured(String time);
+
+  /// No description provided for @homeReminderTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete: {habit}'**
+  String homeReminderTitle(String habit);
+
+  /// No description provided for @homeReminderBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete diário às {time}'**
+  String homeReminderBody(String time);
+
+  /// No description provided for @homeReminderSet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar'**
+  String get homeReminderSet;
+
+  /// No description provided for @homeReminderCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get homeReminderCancel;
+
+  /// No description provided for @homeStreakDays.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 dia} other{{count} dias}}'**
+  String homeStreakDays(int count);
+
+  /// No description provided for @seasonAdvent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Advento'**
+  String get seasonAdvent;
+
+  /// No description provided for @seasonLent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quaresma'**
+  String get seasonLent;
+
+  /// No description provided for @seasonEaster.
+  ///
+  /// In pt, this message translates to:
+  /// **'Páscoa'**
+  String get seasonEaster;
+
+  /// No description provided for @seasonOrdinary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo Comum'**
+  String get seasonOrdinary;
+
+  /// No description provided for @seasonAdventColor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Roxo'**
+  String get seasonAdventColor;
+
+  /// No description provided for @seasonLentColor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Roxo/Marrom'**
+  String get seasonLentColor;
+
+  /// No description provided for @seasonEasterColor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dourado/Branco'**
+  String get seasonEasterColor;
+
+  /// No description provided for @seasonOrdinaryColor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Verde'**
+  String get seasonOrdinaryColor;
 
   /// No description provided for @nfpCycleTab.
   ///
@@ -244,6 +472,24 @@ abstract class AppLocalizations {
   /// **'Tap para meditar'**
   String get readingsTapToMeditate;
 
+  /// No description provided for @readingsFirstReading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Primeira Leitura'**
+  String get readingsFirstReading;
+
+  /// No description provided for @readingsResponsorialPsalm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salmo Responsorial'**
+  String get readingsResponsorialPsalm;
+
+  /// No description provided for @readingsGospel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Evangelho'**
+  String get readingsGospel;
+
   /// No description provided for @loading.
   ///
   /// In pt, this message translates to:
@@ -297,6 +543,108 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Total Dias'**
   String get profileTotalDays;
+
+  /// No description provided for @profileMemberSince.
+  ///
+  /// In pt, this message translates to:
+  /// **'Membro desde {month} {year}'**
+  String profileMemberSince(String month, int year);
+
+  /// No description provided for @profileSubscription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subscrição'**
+  String get profileSubscription;
+
+  /// No description provided for @profileFreePlan.
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano Gratuito'**
+  String get profileFreePlan;
+
+  /// No description provided for @profileFamily.
+  ///
+  /// In pt, this message translates to:
+  /// **'Família'**
+  String get profileFamily;
+
+  /// No description provided for @profileHelpSupport.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajuda e Suporte'**
+  String get profileHelpSupport;
+
+  /// No description provided for @profileAbout.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobre'**
+  String get profileAbout;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Definições'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobre'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajuda'**
+  String get settingsHelp;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão'**
+  String get settingsVersion;
+
+  /// No description provided for @settingsAppBlurb.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hábitos católicos para crescer na fé, um dia de cada vez.'**
+  String get settingsAppBlurb;
+
+  /// No description provided for @settingsUserManual.
+  ///
+  /// In pt, this message translates to:
+  /// **'Manual do utilizador'**
+  String get settingsUserManual;
+
+  /// No description provided for @settingsUserManualSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'USER.md no repositório'**
+  String get settingsUserManualSubtitle;
+
+  /// No description provided for @settingsRepo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repositório'**
+  String get settingsRepo;
+
+  /// No description provided for @settingsRepoSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'github.com/joelsansana/habitos'**
+  String get settingsRepoSubtitle;
+
+  /// No description provided for @settingsUserManualSnack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Veja USER.md no repositório do projecto.'**
+  String get settingsUserManualSnack;
+
+  /// No description provided for @settingsRepoSnack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Veja o repositório no GitHub.'**
+  String get settingsRepoSnack;
 
   /// No description provided for @notificationsTitle.
   ///
@@ -376,6 +724,150 @@ abstract class AppLocalizations {
   /// **'As notificações push requerem configuração adicional do Firebase Cloud Messaging.'**
   String get notificationsInfoNote;
 
+  /// No description provided for @notificationsLiturgy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações litúrgicas'**
+  String get notificationsLiturgy;
+
+  /// No description provided for @notificationsMassTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hora da Missa'**
+  String get notificationsMassTime;
+
+  /// No description provided for @notificationsMassTimeDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Receber lembrete antes da Missa do dia'**
+  String get notificationsMassTimeDesc;
+
+  /// No description provided for @notificationsMassSchedule.
+  ///
+  /// In pt, this message translates to:
+  /// **'Horário da Missa'**
+  String get notificationsMassSchedule;
+
+  /// No description provided for @notificationsMassScheduleEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem horários configurados'**
+  String get notificationsMassScheduleEmpty;
+
+  /// No description provided for @notificationsMassScheduleEmptyTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum horário de Missa configurado. Toque em \"Adicionar\" para começar.'**
+  String get notificationsMassScheduleEmptyTitle;
+
+  /// No description provided for @notificationsMassScheduleEmptyHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dica: peça à sua paróquia os horários habituais (incluindo a Vigília do Sábado e as missas de domingo).'**
+  String get notificationsMassScheduleEmptyHint;
+
+  /// No description provided for @notificationsSantoDoDia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Santo do Dia'**
+  String get notificationsSantoDoDia;
+
+  /// No description provided for @notificationsSantoDoDiaDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete do santo celebrado no dia'**
+  String get notificationsSantoDoDiaDesc;
+
+  /// No description provided for @notificationsAngelus.
+  ///
+  /// In pt, this message translates to:
+  /// **'Angelus (6h, 12h, 18h)'**
+  String get notificationsAngelus;
+
+  /// No description provided for @notificationsAngelusDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Três toques ao dia para a oração do Anjo'**
+  String get notificationsAngelusDesc;
+
+  /// No description provided for @notificationsOfficeHours.
+  ///
+  /// In pt, this message translates to:
+  /// **'Horas litúrgicas (Ofício)'**
+  String get notificationsOfficeHours;
+
+  /// No description provided for @notificationsOfficeHoursDesc.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lauds, Tertia, Sexta, Nona, Vésperas'**
+  String get notificationsOfficeHoursDesc;
+
+  /// No description provided for @notificationsQuietHours.
+  ///
+  /// In pt, this message translates to:
+  /// **'Horário de silêncio'**
+  String get notificationsQuietHours;
+
+  /// No description provided for @notificationsQuietHoursDisabled.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desativado (sem horário de silêncio)'**
+  String get notificationsQuietHoursDisabled;
+
+  /// No description provided for @notificationsQuietHoursActive.
+  ///
+  /// In pt, this message translates to:
+  /// **'Silêncio entre {start} e {end}'**
+  String notificationsQuietHoursActive(String start, String end);
+
+  /// No description provided for @notificationsAddSchedule.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar horário'**
+  String get notificationsAddSchedule;
+
+  /// No description provided for @notificationsDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluído'**
+  String get notificationsDone;
+
+  /// No description provided for @notificationsEditMassSchedule.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar horário de Missa'**
+  String get notificationsEditMassSchedule;
+
+  /// No description provided for @notificationsDayOfWeek.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia da semana'**
+  String get notificationsDayOfWeek;
+
+  /// No description provided for @notificationsTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hora'**
+  String get notificationsTime;
+
+  /// No description provided for @notificationsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Etiqueta'**
+  String get notificationsLabel;
+
+  /// No description provided for @notificationsLabelHelper.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: \"Missa da manhã\", \"Vigília do Sábado\", \"Missa dominical\"'**
+  String get notificationsLabelHelper;
+
+  /// No description provided for @notificationsDefaultMassLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Missa'**
+  String get notificationsDefaultMassLabel;
+
   /// No description provided for @lectioTitle.
   ///
   /// In pt, this message translates to:
@@ -429,6 +921,78 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Descanse na presença de Deus'**
   String get lectioContemplatioDesc;
+
+  /// No description provided for @lectioStageReflection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para Reflexão'**
+  String get lectioStageReflection;
+
+  /// No description provided for @lectioStagePrayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Momento de Oração'**
+  String get lectioStagePrayer;
+
+  /// No description provided for @lectioStageInteriorize.
+  ///
+  /// In pt, this message translates to:
+  /// **'Para Interiorizar'**
+  String get lectioStageInteriorize;
+
+  /// No description provided for @lectioOratioPrompt.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreva a sua resposta a Deus:'**
+  String get lectioOratioPrompt;
+
+  /// No description provided for @lectioOratioHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deixe aqui os seus pensamentos, agradecimentos ou pedidos...'**
+  String get lectioOratioHint;
+
+  /// No description provided for @lectioClosing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Que esta Lectio Divina vos aproxime de Deus.\n\nGuarde no coração a palavra ou frase que mais o tocou.'**
+  String get lectioClosing;
+
+  /// No description provided for @saintScreenLoadError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro: {error}'**
+  String saintScreenLoadError(String error);
+
+  /// No description provided for @calendarLegendFeast.
+  ///
+  /// In pt, this message translates to:
+  /// **' Festividade  '**
+  String get calendarLegendFeast;
+
+  /// No description provided for @calendarLegendHolyDay.
+  ///
+  /// In pt, this message translates to:
+  /// **' Dia Santo  '**
+  String get calendarLegendHolyDay;
+
+  /// No description provided for @calendarLegendFullAbstinence.
+  ///
+  /// In pt, this message translates to:
+  /// **' Abstenção Total  '**
+  String get calendarLegendFullAbstinence;
+
+  /// No description provided for @calendarLegendPartialAbstinence.
+  ///
+  /// In pt, this message translates to:
+  /// **' Abstenção Parcial  '**
+  String get calendarLegendPartialAbstinence;
+
+  /// No description provided for @calendarLegendFasting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jejum'**
+  String get calendarLegendFasting;
 }
 
 class _AppLocalizationsDelegate

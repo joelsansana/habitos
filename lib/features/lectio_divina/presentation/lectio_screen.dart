@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../l10n/app_localizations.dart';
 import 'lectio_providers.dart';
 
 class LectioScreen extends ConsumerWidget {
@@ -7,17 +8,18 @@ class LectioScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final lectioAsync = ref.watch(lectioOfDayProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lectio Divina'),
+        title: Text(l10n.lectioTitle),
         centerTitle: true,
       ),
       body: lectioAsync.when(
         data: (lectio) => _LectioContent(lectio: lectio),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Erro: $e')),
+        error: (e, _) => Center(child: Text(l10n.saintScreenLoadError(e.toString()))),
       ),
     );
   }

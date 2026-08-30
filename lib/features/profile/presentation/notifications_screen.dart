@@ -321,15 +321,15 @@ class NotificationsScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: Text(
-              'Notificações litúrgicas',
+              l10n.notificationsLiturgy,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: Theme.of(context).colorScheme.primary,
                   ),
             ),
           ),
           SwitchListTile(
-            title: const Text('Hora da Missa'),
-            subtitle: const Text('Receber lembrete antes da Missa do dia'),
+            title: Text(l10n.notificationsMassTime),
+            subtitle: Text(l10n.notificationsMassTimeDesc),
             value: prefs.liturgy.massTimeEnabled,
             onChanged: prefs.notificationsEnabled
                 ? (v) => ref
@@ -338,10 +338,10 @@ class NotificationsScreen extends ConsumerWidget {
                 : null,
           ),
           ListTile(
-            title: const Text('Horário da Missa'),
+            title: Text(l10n.notificationsMassSchedule),
             subtitle: Text(
               prefs.liturgy.massSchedules.isEmpty
-                  ? 'Sem horários configurados'
+                  ? l10n.notificationsMassScheduleEmpty
                   : prefs.liturgy.massSchedules
                       .map((m) =>
                           '${weekdayShortPt(m.weekday)} ${m.hour.toString().padLeft(2, '0')}:${m.minute.toString().padLeft(2, '0')}')
@@ -355,8 +355,8 @@ class NotificationsScreen extends ConsumerWidget {
                 : null,
           ),
           SwitchListTile(
-            title: const Text('Santo do Dia'),
-            subtitle: const Text('Lembrete do santo celebrado no dia'),
+            title: Text(l10n.notificationsSantoDoDia),
+            subtitle: Text(l10n.notificationsSantoDoDiaDesc),
             value: prefs.liturgy.santoDoDiaEnabled,
             onChanged: prefs.notificationsEnabled
                 ? (v) => ref
@@ -365,8 +365,8 @@ class NotificationsScreen extends ConsumerWidget {
                 : null,
           ),
           SwitchListTile(
-            title: const Text('Angelus (6h, 12h, 18h)'),
-            subtitle: const Text('Três toques ao dia para a oração do Anjo'),
+            title: Text(l10n.notificationsAngelus),
+            subtitle: Text(l10n.notificationsAngelusDesc),
             value: prefs.liturgy.angelusEnabled,
             onChanged: prefs.notificationsEnabled
                 ? (v) => ref
@@ -375,8 +375,8 @@ class NotificationsScreen extends ConsumerWidget {
                 : null,
           ),
           SwitchListTile(
-            title: const Text('Horas litúrgicas (Ofício)'),
-            subtitle: const Text('Lauds, Tertia, Sexta, Nona, Vésperas'),
+            title: Text(l10n.notificationsOfficeHours),
+            subtitle: Text(l10n.notificationsOfficeHoursDesc),
             value: prefs.liturgy.officeHoursEnabled,
             onChanged: prefs.notificationsEnabled
                 ? (v) => ref
@@ -385,11 +385,14 @@ class NotificationsScreen extends ConsumerWidget {
                 : null,
           ),
           ListTile(
-            title: const Text('Horário de silêncio'),
+            title: Text(l10n.notificationsQuietHours),
             subtitle: Text(
               prefs.liturgy.quietHoursStart == prefs.liturgy.quietHoursEnd
-                  ? 'Desativado (sem horário de silêncio)'
-                  : 'Silêncio entre ${formatMinutesOfDayPT(prefs.liturgy.quietHoursStart)} e ${formatMinutesOfDayPT(prefs.liturgy.quietHoursEnd)}',
+                  ? l10n.notificationsQuietHoursDisabled
+                  : l10n.notificationsQuietHoursActive(
+                      formatMinutesOfDayPT(prefs.liturgy.quietHoursStart),
+                      formatMinutesOfDayPT(prefs.liturgy.quietHoursEnd),
+                    ),
             ),
             trailing: const Icon(Icons.chevron_right),
             enabled: prefs.notificationsEnabled,
@@ -518,8 +521,11 @@ class _MassScheduleEditorState extends State<MassScheduleEditor> {
 
   void _add() {
     setState(() {
-      _entries.add(const MassScheduleEntry(
-          weekday: 1, hour: 8, minute: 0, label: 'Missa'));
+      _entries.add(MassScheduleEntry(
+          weekday: 1,
+          hour: 8,
+          minute: 0,
+          label: AppLocalizations.of(context)!.notificationsDefaultMassLabel));
     });
   }
 
@@ -540,12 +546,13 @@ class _MassScheduleEditorState extends State<MassScheduleEditor> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Horário da Missa'),
+        title: Text(l10n.notificationsMassSchedule),
         actions: [
           IconButton(
-            tooltip: 'Concluído',
+            tooltip: l10n.notificationsDone,
             icon: const Icon(Icons.check),
             onPressed: () => Navigator.of(context).pop(_entries),
           ),
@@ -554,14 +561,13 @@ class _MassScheduleEditorState extends State<MassScheduleEditor> {
       body: ListView(
         children: [
           if (_entries.isEmpty)
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 32, 16, 32),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 32, 16, 32),
               child: Text(
-                'Nenhum horário de Missa configurado. Toque em "Adicionar" para começar.\n\n'
-                'Dica: peça à sua paróquia os horários habituais (incluindo a Vigília do Sábado e '
-                'as missas de domingo).',
+                '${l10n.notificationsMassScheduleEmptyTitle}\n\n'
+                '${l10n.notificationsMassScheduleEmptyHint}',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey),
+                style: const TextStyle(color: Colors.grey),
               ),
             ),
           for (var i = 0; i < _entries.length; i++)
@@ -583,7 +589,7 @@ class _MassScheduleEditorState extends State<MassScheduleEditor> {
             padding: const EdgeInsets.all(16),
             child: FilledButton.icon(
               icon: const Icon(Icons.add),
-              label: const Text('Adicionar horário'),
+              label: Text(l10n.notificationsAddSchedule),
               onPressed: _add,
             ),
           ),
@@ -598,6 +604,7 @@ Future<MassScheduleEntry?> _editEntryDialog(
   BuildContext context,
   MassScheduleEntry init,
 ) async {
+  final l10n = AppLocalizations.of(context)!;
   var weekday = init.weekday;
   var time = TimeOfDay(hour: init.hour, minute: init.minute);
   var labelCtrl = TextEditingController(text: init.label);
@@ -613,14 +620,15 @@ Future<MassScheduleEntry?> _editEntryDialog(
         }
 
         return AlertDialog(
-          title: const Text('Editar horário de Missa'),
+          title: Text(l10n.notificationsEditMassSchedule),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 DropdownButtonFormField<int>(
                   initialValue: weekday,
-                  decoration: const InputDecoration(labelText: 'Dia da semana'),
+                  decoration: InputDecoration(
+                      labelText: l10n.notificationsDayOfWeek),
                   items: [1, 2, 3, 4, 5, 6, 7]
                       .map((d) => DropdownMenuItem(
                             value: d,
@@ -632,7 +640,7 @@ Future<MassScheduleEntry?> _editEntryDialog(
                 const SizedBox(height: 12),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Hora'),
+                  title: Text(l10n.notificationsTime),
                   subtitle: Text(
                       '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}'),
                   trailing: const Icon(Icons.access_time),
@@ -640,10 +648,9 @@ Future<MassScheduleEntry?> _editEntryDialog(
                 ),
                 TextField(
                   controller: labelCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Etiqueta',
-                    helperText:
-                        'Ex: "Missa da manhã", "Vigília do Sábado", "Missa dominical"',
+                  decoration: InputDecoration(
+                    labelText: l10n.notificationsLabel,
+                    helperText: l10n.notificationsLabelHelper,
                   ),
                 ),
               ],
@@ -652,7 +659,7 @@ Future<MassScheduleEntry?> _editEntryDialog(
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Cancelar'),
+              child: Text(l10n.cancel),
             ),
             FilledButton(
               onPressed: () {
@@ -661,12 +668,12 @@ Future<MassScheduleEntry?> _editEntryDialog(
                   hour: time.hour,
                   minute: time.minute,
                   label: labelCtrl.text.trim().isEmpty
-                      ? 'Missa'
+                      ? l10n.notificationsDefaultMassLabel
                       : labelCtrl.text.trim(),
                 );
                 Navigator.of(ctx).pop(entry);
               },
-              child: const Text('Guardar'),
+              child: Text(l10n.save),
             ),
           ],
         );

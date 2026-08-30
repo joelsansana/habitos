@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../l10n/app_localizations.dart';
 import 'saint_providers.dart';
 
 class SaintScreen extends ConsumerWidget {
@@ -11,7 +12,7 @@ class SaintScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Santo do Dia'),
+        title: Text(AppLocalizations.of(context)!.homeSaintOfDay),
         centerTitle: true,
       ),
       body: saintAsync.when(
@@ -142,7 +143,7 @@ class SaintScreen extends ConsumerWidget {
           child: CircularProgressIndicator(),
         ),
         error: (e, _) => Center(
-          child: Text('Erro: $e'),
+          child: Text(AppLocalizations.of(context)!.saintScreenLoadError(e.toString())),
         ),
       ),
     );
@@ -186,7 +187,7 @@ class _AllSaintsList extends ConsumerWidget {
         child: CircularProgressIndicator(),
       ),
       error: (e, _) => Center(
-        child: Text('Erro: $e'),
+        child: Text(AppLocalizations.of(context)!.saintScreenLoadError(e.toString())),
       ),
     );
   }
@@ -286,7 +287,7 @@ class _AllSaintsList extends ConsumerWidget {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Fechar'),
+                  child: Text(AppLocalizations.of(context)!.close),
                 ),
               ),
             ],
