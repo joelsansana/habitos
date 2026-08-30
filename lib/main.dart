@@ -237,50 +237,106 @@ class _MainNavigationState extends State<MainNavigation> {
     LectioScreen(),
   ];
 
+  /// Width threshold for switching from bottom NavigationBar to a
+  /// side NavigationRail. 600px is the Material 3 "medium" breakpoint
+  /// and works for both tablets in portrait and the desktop / web
+  /// targets.
+  static const double _wideBreakpoint = 600;
+
+  List<_NavSpec> _specs(BuildContext context) => [
+        _NavSpec(
+          icon: Icons.home_outlined,
+          selectedIcon: Icons.home,
+          label: AppLocalizations.of(context)!.homeTab,
+        ),
+        _NavSpec(
+          icon: Icons.calendar_month_outlined,
+          selectedIcon: Icons.calendar_month,
+          label: AppLocalizations.of(context)!.calendarTab,
+        ),
+        _NavSpec(
+          icon: Icons.book_outlined,
+          selectedIcon: Icons.book,
+          label: AppLocalizations.of(context)!.readingsTab,
+        ),
+        _NavSpec(
+          icon: Icons.person_outlined,
+          selectedIcon: Icons.person,
+          label: AppLocalizations.of(context)!.profileTab,
+        ),
+        _NavSpec(
+          icon: Icons.church_outlined,
+          selectedIcon: Icons.church,
+          label: AppLocalizations.of(context)!.saintTab,
+        ),
+        _NavSpec(
+          icon: Icons.auto_stories_outlined,
+          selectedIcon: Icons.auto_stories,
+          label: AppLocalizations.of(context)!.lectioTab,
+        ),
+      ];
+
+  void _goTo(int index) {
+    setState(() => _selectedIndex = index);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: _screens[_selectedIndex],
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home),
-            label: AppLocalizations.of(context)!.homeTab,
+    final specs = _specs(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = constraints.maxWidth >= _wideBreakpoint;
+        if (isWide) {
+          return Scaffold(
+            body: Row(
+              children: [
+                NavigationRail(
+                  selectedIndex: _selectedIndex,
+                  onDestinationSelected: _goTo,
+                  labelType: NavigationRailLabelType.all,
+                  destinations: [
+                    for (final s in specs)
+                      NavigationRailDestination(
+                        icon: Icon(s.icon),
+                        selectedIcon: Icon(s.selectedIcon),
+                        label: Text(s.label),
+                      ),
+                  ],
+                ),
+                const VerticalDivider(thickness: 1, width: 1),
+                Expanded(child: _screens[_selectedIndex]),
+              ],
+            ),
+          );
+        }
+        return Scaffold(
+          body: _screens[_selectedIndex],
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: _selectedIndex,
+            onDestinationSelected: _goTo,
+            destinations: [
+              for (final s in specs)
+                NavigationDestination(
+                  icon: Icon(s.icon),
+                  selectedIcon: Icon(s.selectedIcon),
+                  label: s.label,
+                ),
+            ],
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.calendar_month_outlined),
-            selectedIcon: const Icon(Icons.calendar_month),
-            label: AppLocalizations.of(context)!.calendarTab,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.book_outlined),
-            selectedIcon: const Icon(Icons.book),
-            label: AppLocalizations.of(context)!.readingsTab,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.person_outlined),
-            selectedIcon: const Icon(Icons.person),
-            label: AppLocalizations.of(context)!.profileTab,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.church_outlined),
-            selectedIcon: const Icon(Icons.church),
-            label: AppLocalizations.of(context)!.saintTab,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.auto_stories_outlined),
-            selectedIcon: const Icon(Icons.auto_stories),
-            label: AppLocalizations.of(context)!.lectioTab,
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
+}
+
+class _NavSpec {
+  final IconData icon;
+  final IconData selectedIcon;
+  final String label;
+  const _NavSpec({
+    required this.icon,
+    required this.selectedIcon,
+    required this.label,
+  });
 }
