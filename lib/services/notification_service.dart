@@ -271,24 +271,27 @@ class NotificationService {
   /// Last ID in the liturgical block.
   static const int _litBlockEnd = 1499;
 
+  /// Tracks the IDs currently scheduled by [scheduleLiturgyForDay] so we
+  /// can cancel just the active slots instead of sweeping the entire
+  /// 1,400-id block on every call. The previous implementation called
+  /// [FlutterLocalNotificationsPlugin.cancel] for every ID in
+  /// [_litBlockStart, _litBlockEnd] on every invocation — which is
+  /// wasteful and slows down app start when preferences change.
+  final Set<int> _scheduledLitIds = <int>{};
+
   /// Schedule the full liturgy batch for one day under [prefs].
   ///
-  /// Cancels any previously-scheduled liturgy notifications in the
-  /// [_litBlockStart, _litBlockEnd] range before scheduling the new
-  /// batch. Safe to call multiple times — idempotent.
+  /// Cancels any previously-scheduled liturgy notifications (tracked in
+  /// [_scheduledLitIds]) before scheduling the new batch. Safe to call
+  /// multiple times — idempotent.
   Future<void> scheduleLiturgyForDay({
     required DateTime day,
     required LiturgyPrefs prefs,
     String? santoName,
   }) async {
-    // Cancel existing liturgical block.
-    for (var id = _litBlockStart; id <= _litBlockEnd; id++) {
-      await _notifications.cancel(id);
-    }
-
-    if (!prefs.quietHoursEnabled) {
-      // No-op if quiet hours disabled flag is on; logic stays inside.
-    }
+    // Cancel only the IDs we previously scheduled — not the entire
+    // 1,400-slot block.
+    await _cancelScheduledLitIds();
 
     final slots = liturgySlotsForDate(
       date: day,
@@ -319,6 +322,7 @@ class NotificationService {
     );
 
     final kindCounters = <String, int>{};
+    final newIds = <int>{};
 
     for (final s in slots) {
       final idx = kindCounters[s.kind] = (kindCounters[s.kind] ?? 0) + 1;
@@ -337,7 +341,12 @@ class NotificationService {
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime,
       );
+      newIds.add(id);
     }
+
+    _scheduledLitIds
+      ..clear()
+      ..addAll(newIds);
 
     debugPrint('Liturgy batch scheduled: ${slots.length} slot(s) for ${day.toIso8601String().substring(0, 10)}');
   }
@@ -345,9 +354,27 @@ class NotificationService {
   /// Cancel every scheduled liturgical notification without scheduling
   /// anything new.
   Future<void> cancelAllLiturgy() async {
-    for (var id = _litBlockStart; id <= _litBlockEnd; id++) {
+    await _cancelScheduledLitIds();
+  }
+
+  /// Cancel exactly the IDs we previously scheduled via
+  /// [scheduleLiturgyForDay] and clear the tracking set. Falls back to
+  /// sweeping the whole lit block if [_scheduledLitIds] is empty (e.g.
+  /// on a fresh app start before any schedule call has been made) so
+  /// we still reclaim any leftovers from a prior session.
+  Future<void> _cancelScheduledLitIds() async {
+    if (_scheduledLitIds.isEmpty) {
+      // Defensive sweep on first call of a fresh session: previous
+      // sessions may have left slots in the OS scheduler.
+      for (var id = _litBlockStart; id <= _litBlockEnd; id++) {
+        await _notifications.cancel(id);
+      }
+      return;
+    }
+    for (final id in _scheduledLitIds) {
       await _notifications.cancel(id);
     }
+    _scheduledLitIds.clear();
   }
 
   /// Request POST_NOTIFICATIONS permission (Android 13+).

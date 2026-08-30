@@ -6,15 +6,20 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   errors:
     invalid_annotation_target: ignore
-    unused_local_variable: ignore
   exclude:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
 
 linter:
   rules:
-    prefer_const_constructors: false
-    prefer_const_declarations: false
+    # Re-enabled 2026-08-29 — phase 1, lint cleanup (A3).
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    # Still opt-out until the next sweep:
+    # - prefer_is_empty / prefer_is_not_empty: 70+ call sites in features/
+    # - prefer_const_literals_to_create_immutables: many widgets still build mutable lists
+    # - avoid_print: debugPrint + kDebugMode sweep needed first
+    # - non_constant_identifier_names: keep permissive during i18n extraction
     prefer_is_empty: false
     prefer_is_not_empty: false
     prefer_const_literals_to_create_immutables: false

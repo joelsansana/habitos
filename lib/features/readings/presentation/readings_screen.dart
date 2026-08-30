@@ -411,8 +411,6 @@ class _ViaSacraTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final viaSacra = PrayersData.ViaSacra;
-    
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(

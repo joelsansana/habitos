@@ -148,20 +148,22 @@ List<LiturgySlot> liturgySlotsForDate({
   final out = <LiturgySlot>[];
   final dow = date.weekday; // 1 = Mon, 7 = Sun.
 
-  void maybeAdd(
-    String kind,
-    int canonicalMin,
-    String title,
-    String body,
-  ) {
+  void maybeAdd({
+    required String kind,
+    required int canonicalMin,
+    required String preTitle,
+    required String preBody,
+    required String atTitle,
+    required String atBody,
+  }) {
     void tryEmit(int min, bool isPre) {
       if (!_insideQuiet(min, prefs)) {
         out.add(LiturgySlot(
           kind: kind,
           isPre: isPre,
           minutesOfDay: min,
-          title: title,
-          body: body,
+          title: isPre ? preTitle : atTitle,
+          body: isPre ? preBody : atBody,
         ));
       }
     }
@@ -175,23 +177,27 @@ List<LiturgySlot> liturgySlotsForDate({
     for (final m in prefs.massSchedules.where((m) => m.weekday == dow)) {
       final canonical = m.hour * 60 + m.minute;
       maybeAdd(
-        'mass',
-        canonical,
-        'Missa em 10 minutos',
-        '${m.label} — começa em breve.',
+        kind: 'mass',
+        canonicalMin: canonical,
+        preTitle: 'Missa em ${prefs.preRollMinutes} minutos',
+        preBody: '${m.label} — começa em breve.',
+        atTitle: 'Hora da Missa',
+        atBody: '${m.label} — é agora.',
       );
     }
   }
 
   // ── Santo do Dia ──
   if (prefs.santoDoDiaEnabled) {
-    final canonical = 8 * 60; // 08:00 daily.
+    const canonical = 8 * 60; // 08:00 daily.
     final name = todaySantoName ?? 'Santo do Dia';
     maybeAdd(
-      'santo',
-      canonical,
-      'Santo do Dia em 10 minutos',
-      'Hoje celebramos $name.',
+      kind: 'santo',
+      canonicalMin: canonical,
+      preTitle: 'Santo do Dia em ${prefs.preRollMinutes} minutos',
+      preBody: 'Hoje celebramos $name.',
+      atTitle: 'Santo do Dia',
+      atBody: 'Hoje celebramos $name.',
     );
   }
 
@@ -199,10 +205,12 @@ List<LiturgySlot> liturgySlotsForDate({
   if (prefs.angelusEnabled) {
     for (final t in const [6 * 60, 12 * 60, 18 * 60]) {
       maybeAdd(
-        'angelus',
-        t,
-        'Hora do Angelus em 10 minutos',
-        'O Anjo do Senhor se vos declara…',
+        kind: 'angelus',
+        canonicalMin: t,
+        preTitle: 'Hora do Angelus em ${prefs.preRollMinutes} minutos',
+        preBody: 'O Anjo do Senhor se vos declara…',
+        atTitle: 'Hora do Angelus',
+        atBody: 'O Anjo do Senhor se vos declara…',
       );
     }
   }
@@ -221,10 +229,12 @@ List<LiturgySlot> liturgySlotsForDate({
       18 * 60 + 30, // Vésperas
     ]) {
       maybeAdd(
-        'office',
-        t,
-        'Hora litúrgica em 10 minutos',
-        'Momento de oração — Ofício Divino.',
+        kind: 'office',
+        canonicalMin: t,
+        preTitle: 'Hora litúrgica em ${prefs.preRollMinutes} minutos',
+        preBody: 'Momento de oração — Ofício Divino.',
+        atTitle: 'Hora litúrgica',
+        atBody: 'Momento de oração — Ofício Divino.',
       );
     }
   }

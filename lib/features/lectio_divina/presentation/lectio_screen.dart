@@ -223,7 +223,7 @@ class _LectioStage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _StageHeader(
+        const _StageHeader(
           icon: Icons.menu_book,
           title: 'Lectio — Leitura',
           subtitle: 'Leia lentamente o texto sagrado',
@@ -266,7 +266,7 @@ class _MeditatioStage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _StageHeader(
+        const _StageHeader(
           icon: Icons.psychology,
           title: 'Meditatio — Meditação',
           subtitle: 'Reflicta sobre o que Deus lhe diz',
@@ -307,7 +307,7 @@ class _OratioStage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _StageHeader(
+        const _StageHeader(
           icon: Icons.favorite,
           title: 'Oratio — Oração',
           subtitle: 'Responda a Deus em oração',
@@ -375,7 +375,7 @@ class _ContemplatioStage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _StageHeader(
+        const _StageHeader(
           icon: Icons.spa,
           title: 'Contemplatio — Contemplação',
           subtitle: 'Descanse na presença de Deus',
@@ -420,7 +420,7 @@ class _ContemplatioStage extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                Text(
+                const Text(
                   '🙏',
                   style: TextStyle(fontSize: 40),
                 ),
