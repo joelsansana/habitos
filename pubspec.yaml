@@ -25,6 +25,11 @@ dependencies:
   flutter_local_notifications: ^18.0.1
   timezone: ^0.10.0
 
+  # Window management (Linux / Windows / macOS).
+  # Used to set a minimum window size so the app can't be resized into
+  # an unusably narrow column. Mobile platforms ignore this.
+  window_manager: ^0.4.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

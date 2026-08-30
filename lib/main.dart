@@ -21,6 +21,7 @@ import 'services/notification_service.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
+import 'package:window_manager/window_manager.dart';
 
 // Auth state provider - anonymous access, no login required
 final authStateProvider = StateProvider<bool>((ref) => false);
@@ -28,14 +29,39 @@ final isAuthenticatedProvider = Provider<bool>((ref) {
   return ref.watch(authStateProvider);
 });
 
+/// Desktop-only window setup. On mobile (Android, iOS) this is a
+/// no-op because [WindowManager] isn't initialized.
+Future<void> _configureDesktopWindow() async {
+  try {
+    await WindowManager.instance.ensureInitialized();
+    // Phone-like phone-only layouts need ~360px; the bottom NavigationBar
+    // starts wrapping below ~280px. 400×600 keeps everything legible
+    // without blocking a side-by-side split on a laptop.
+    await WindowManager.instance
+        .setMinimumSize(const Size(400, 600));
+    // 1024×768 is the GTK default the Flutter template ships with and
+    // is a sensible starting point — the NavigationRail kicks in at
+    // 600px so it shows immediately on most desktop screens.
+    await WindowManager.instance.setSize(const Size(1024, 768));
+    await WindowManager.instance.setTitle('Hábitos');
+  } catch (_) {
+    // Phone / unsupported platform — ignore silently.
+  }
+}
+
 final isLoadingProvider = StateProvider<bool>((ref) => true);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
+  // Desktop window setup — only meaningful on Linux / Windows / macOS;
+  // phone platforms ignore it. Must run before the engine paints the
+  // first frame so the user never sees an incorrectly-sized window.
+  await _configureDesktopWindow();
+
   // Initialize Firebase
   await FirebaseService.initialize();
-  
+
   final prefs = await SharedPreferences.getInstance();
 
   // Initialize notifications
