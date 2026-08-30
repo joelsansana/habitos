@@ -1,0 +1,21 @@
+# Hábitos splash configuration.
+#
+# Color-only splash until design assets are available. To add a
+# foreground icon overlay, set `image_path` to point at a PNG and
+# re-run `dart run flutter_native_splash:create`.
+#
+# Brand purple #7B2CBF matches the adaptive icon background and the
+# launch_background.xml drawable so the launch experience is coherent.
+
+flutter_native_splash:
+  color: "#7B2CBF"
+  color_dark: "#4A148C"
+  # image_path: "assets/splash/icon.png"  # TODO: add a 512x512 PNG.
+  # image_dark: "assets/splash/icon.png"
+  # image_resize_mode: contain
+
+  android_12:
+    color: "#7B2CBF"
+    # image_path: "assets/splash/icon_android12.png"  # 960x960, no transparency
+
+  ios: false

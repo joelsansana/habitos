@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand colours used by both the splash and the adaptive icon
+         so they render as one coherent launch experience. -->
+    <color name="brand_purple">#7B2CBF</color>
+    <color name="brand_purple_dark">#4A148C</color>
+</resources>
