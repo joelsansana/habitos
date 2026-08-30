@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:habitos/l10n/app_localizations.dart';
+import '../../../l10n/app_localizations.dart';
 import '../domain/habit.dart';
 import '../../readings/domain/saint.dart';
 import '../../readings/data/saint_service.dart';
